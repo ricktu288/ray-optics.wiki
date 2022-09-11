@@ -22,6 +22,7 @@ Describing an object along with one of its mouse part.
 
 - `targetObj_index` (integer): The index of the object in the global `objs` array. (Note that index-changing functions such as `removeObj` needs to modify all the control point objects in order to keep the index accurate.)
 - `mousePart` ([Mouse part](The-editor#mouse-part-dragging-part)): The mouse part corresponding to `objs[targetObj_index]`.
+- `newPoint` ([`graphs.point`](Graphs#graphspointx-y)): The new point the bound control point is moved to when using a handle.
 
 ## Snapping data
 
