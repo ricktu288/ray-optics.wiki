@@ -28,7 +28,7 @@ If the tool has some parameters to be adjusted by the user, the following method
 
 **Arguments**
 
-  1. `obj`: The object instance
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance
   2. `elem`: The HTML element of the parameter box.
 
 **Description**
@@ -53,7 +53,7 @@ In the construction stage, all mouse events from the editor are passed to here, 
 
 **Arguments**
 
-  1. `obj`: The object instance.
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
   2. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): The position of the mouse.
   3. `ctrl` (boolean): Whether the user is holding the Ctrl key.
   3. `Shift` (boolean): Whether the user is holding the Shift key.
@@ -82,7 +82,7 @@ These methods are currently only implemented by the [`handle`](../tree/master/si
 
 **Arguments**
 
-  1. `obj`: The object instance.
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
   2. `controlPoint` ([control point](The-editor#control-point)): The control point to be bound.
 
 **Description**
@@ -93,7 +93,7 @@ Called when the user binds a control point from another object (may not be of th
 
 **Arguments**
 
-  1. `obj`: The object instance.
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
   2. `point` ([`graphs.point`](Graphs#graphspointx-y)): The point where the user clicks.
 
 **Description**
@@ -106,7 +106,7 @@ Called when the user ends the binding stage for `obj` by clicking the empty spac
 
 **Arguments**
 
-  1. `obj`: The object instance.
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
   2. `diffX` (number): The shift in x-coordinate
   3. `diffY` (number): The shift in y-coordinate
 
