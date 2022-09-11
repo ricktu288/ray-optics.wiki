@@ -13,7 +13,7 @@ Return the initial status of the object when the user first click the view to cr
 
 **Return**
 
-An object ("instance") as with a property `type` being the id of the tool, and other custom data. For example:
+An object ("instance") with a property `type` being the id of the tool, and other custom data. For example:
 ```javascript
 {type: 'id_of_your_tool', p1: mouse, p2: mouse, property_name: default_value}
 ```
@@ -29,8 +29,8 @@ If your tool has some properties to be adjusted by the user, include the followi
   1. `obj` The object instance
   2. `elem` The HTML element of the parameter box.
 
-
 **Description**
+
 Called when the user select `obj`, and to create the controls in the parameter box.
 To create a slider, use
 
@@ -48,16 +48,11 @@ setAttr(function(obj) {
 });
 ```
 
+# Mouse interactions when constructing the object
+
+If your object has the shape of a line segment, then you can inherit this part entirely from `objTypes['lineobj']`. Or you may look at if there are existing objTypes your tool can inherit.
+
 ```javascript
-/* MOUSE INTERACTIONS WHEN CONSTRUCTING THE OBJECT */
-// If your object has the shape of a line segment, then use the followings:
-c_mousedown: objTypes['lineobj'].c_mousedown,
-c_mousemove: objTypes['lineobj'].c_mousemove,
-c_mouseup: objTypes['lineobj'].c_mouseup,
-move: objTypes['lineobj'].move,
-clicked: objTypes['lineobj'].clicked,
-dragging: objTypes['lineobj'].dragging,
-// Or you may look at if there are existing objTypes your tool can inherit. Otherwise, you need to implement your own:
 c_mousedown: function(obj, mouse) {
   // Called when mousedown occurs on the view when the user is still constructing the object. Modify obj here if necessary. No return value is needed. An example of adding a control point to obj is:
   obj.some_control_point = mouse;
@@ -71,8 +66,11 @@ c_mousemove: function(obj, mouse, ctrl, shift) {
 c_mousedown: function(obj, mouse) {
   // Similar to c_mousedown.
 },
+```
 
-/* MOUSE INTERACTIONS AFTER THE OBJECT IS CONSTRUCTED */
+# Mouse interactions after the object is constructed
+
+```javascript
 move: function(obj, diffX, diffY) {
   // Move the position of obj by (diffX, diffY). An example of moving a point is
   obj.some_control_point.x += diffX;
@@ -114,9 +112,11 @@ dragging: function(obj, mouse, draggingPart, ctrl, shift) {
     draggingPart.mouse1 = mouse_snapped;
   }
 },
+```
 
+# Draw the object
 
-/* DRAW THE OBJECT */
+```javascript
 draw: function(obj, canvas, aboveLight) {
   // Called when the obj is to be drawn on canvas. It is called once before rendering the light with aboveLight == false and once after with aboveLight == true. No return value is needed.
   // You should directly use the global variable ctx here, rather than from the canvas parameter.
@@ -125,8 +125,11 @@ draw: function(obj, canvas, aboveLight) {
   // Note that when the scene is being exported to SVG, the ctx is temporarily replaced by that provided by canvas2svg, which does not support certain commands and some behaviors are different from the real ctx. Use ctx.constructor == C2S to detect and do some workaround if needed.
   // In case that some temporary data is needed to be stored in obj, you can use the prefix "tmp_" to avoid being exported as JSON.
 }
+```
 
-/* INTERACTIONS WITH THE SIMULATOR */
+# Interactions with the simulator
+
+```javascript
 // If your object is a light source, include the following method:
 shoot: function(obj) {
   // Called when the object is to shoot rays. For each rays to be shot, use the following:
@@ -180,4 +183,4 @@ shot: function(obj, ray, rayIndex, rp) {
     // do something
   }
 }
-
+```
