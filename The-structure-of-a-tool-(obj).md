@@ -14,7 +14,7 @@ The "instance" object created by the tool, which contains coordinates and other 
 
 **Description**
 
-Called when the user click the view to create a new instance of this type of object (the construction may or may not be completed at this stage).
+Called when the user click the view to create a new instance of this type of object. After this, the object (initial state) will be drawn in the view, and the mouse interaction enters the "construction" stage.
 
 **Return**
 
@@ -45,7 +45,9 @@ setAttr(function(obj) {
 (For `createNumberAttr`, etc., the `setAttr` is called internally.)
 If the user turn on "Apply to All", then the `obj` argument of the callback may not be the same instance "`obj`", but are of the same type.
 
-# Mouse interactions during the construction of the object
+# Mouse interactions during the construction stage
+
+In the construction stage, all mouse events from the editor are passed to here, so that the user can click on several point, or drag on the view, to construct the object.
 
 ## `c_mousedown(obj, mouse, ctrl, shift)`
 
@@ -63,6 +65,7 @@ If the construction is done, set:
 ```javascript
 isConstructing = false;
 ```
+then the construction stage will end.
 ## `c_mousemove(obj, mouse, ctrl, shift)`
 
 Similar to `c_mousedown`. Called when `mousemove` occurs on the view when the user is still constructing the object.
