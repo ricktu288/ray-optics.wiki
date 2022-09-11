@@ -1,5 +1,5 @@
 # `graphs.point(x, y)`
-Return an object describing a point in the view.
+Describing a point in the view.
 
 **Properties**
 
