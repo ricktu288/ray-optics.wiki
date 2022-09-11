@@ -1,6 +1,6 @@
 ## Mouse part (dragging part)
 
-Describing a part of an object that the mouse interacts with.
+Describing a part of an object that the mouse interacts with. The main dragging interaction is store in `draggingPart` in the global scope.
 
 **Properties**
 
