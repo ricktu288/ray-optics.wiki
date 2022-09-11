@@ -4,7 +4,8 @@
 
 **Arguments**
 
-  1. `mouse` (`graphs.point`)
+  1. `mouse` (`graphs.point`) 
+The position of the mouse
 
 **Description**
 
@@ -12,28 +13,42 @@ Return the initial status of the object when the user first click the view to cr
 
 **Return**
 
-An object as with a property `type` being the id of the tool, and other custom data. For example:
+An object ("instance") as with a property `type` being the id of the tool, and other custom data. For example:
 ```javascript
 {type: 'id_of_your_tool', p1: mouse, p2: mouse, property_name: default_value}
 ```
 
-# The property box
+# The parameter box
+
+If your tool has some properties to be adjusted by the user, include the following function
+
+## `p_box(obj, elem)`
+
+**Arguments**
+
+  1. `obj` The object instance
+  2. `elem` The HTML element of the parameter box.
+
+
+**Description**
+Called when the user select `obj`, and to create the controls in the parameter box.
+To create a slider, use
 
 ```javascript
-// If your tool has some properties to be adjusted by the user, include the following function
-p_box: function(obj, elem) {
-  // To create a slider, use
-  createNumberAttr(getMsg('locale_key_for_slider_name'), the_minimum_value, the_maximum_value, the_step_for_the_slider, obj.property_name, function(obj, value) {
-    obj.property_name = value;
-  }, elem);
-  // createStringAttr and createBooleanAttr can be used similarly (without the min, max and step).
+createNumberAttr(getMsg('locale_key_for_slider_name'), the_minimum_value, the_maximum_value, the_step_for_the_slider, obj.property_name, function(obj, value) {
+  obj.property_name = value;
+}, elem);
+```
+`createStringAttr` and `createBooleanAttr` can be used similarly (without the min, max and step).
 
-  // To create custom HTML, append children to elem and use the following to change properties in event callbacks:
-    setAttr(function(obj) {
-      // Modify obj here
-    });
-}
+To create custom HTML, append children to `elem` and use the following to change properties in event callbacks:
+```javascript
+setAttr(function(obj) {
+  // Modify obj here
+});
+```
 
+```javascript
 /* MOUSE INTERACTIONS WHEN CONSTRUCTING THE OBJECT */
 // If your object has the shape of a line segment, then use the followings:
 c_mousedown: objTypes['lineobj'].c_mousedown,
