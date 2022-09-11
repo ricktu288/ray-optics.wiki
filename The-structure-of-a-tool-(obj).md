@@ -1,3 +1,5 @@
+A tool is described by a JavaScript object stored in `objTypes['id_of_the_tool']`. The methods of this JavaScript object is described below.
+
 # Initialization
 
 ## `create(mouse)`
