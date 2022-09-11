@@ -14,12 +14,12 @@ Return the initial status of the object when the user first click the view to cr
 
 An object ("instance") with a property `type` being the id of the tool, and other custom data. For example:
 ```javascript
-{type: 'id_of_your_tool', p1: mouse, p2: mouse, property_name: default_value}
+{type: 'id_of_the_tool', p1: mouse, p2: mouse, property_name: default_value}
 ```
 
 # The parameter box
 
-If your tool has some properties to be adjusted by the user, include the following function
+If the tool has some properties to be adjusted by the user, the following function is implemented.
 
 ## `p_box(obj, elem)`
 
@@ -49,8 +49,6 @@ setAttr(function(obj) {
 
 # Mouse interactions when constructing the object
 
-If your object has the shape of a line segment, then you can inherit `c_mousedown`, `c_mousemove` and `c_mouseup` entirely from `objTypes['lineobj']`. Or you may look at if there are existing objTypes your tool can inherit.
-
 ## `c_mousedown(obj, mouse, ctrl, shift)`
 
 **Arguments**
@@ -62,7 +60,7 @@ If your object has the shape of a line segment, then you can inherit `c_mousedow
 
 **Description**
 
-Called when mousedown occurs on the view when the user is still constructing the object. Modify `obj` here if necessary. An example of adding a control point to `obj` is:
+Called when `mousedown` occurs on the view when the user is still constructing the object. Modify `obj` here if necessary. An example of adding a control point to `obj` is:
 ```javascript
 obj.some_control_point = mouse;
 ```
@@ -72,11 +70,20 @@ isConstructing = false;
 ```
 ## `c_mousemove(obj, mouse, ctrl, shift)`
 
-Similar to `c_mousedown`. Called when mousemove occurs on the view when the user is still constructing the object.
+Similar to `c_mousedown`. Called when `mousemove` occurs on the view when the user is still constructing the object.
 
-## `c_mousedown(obj, mouse, ctrl, shift)`
+## `c_mouseup(obj, mouse, ctrl, shift)`
 
-Similar to `c_mousedown`. Called when mouseup occurs on the view when the user is still constructing the object.
+Similar to `c_mousedown`. Called when `mouseup` occurs on the view when the user is still constructing the object.
+
+# Control point binding when constructing the object
+
+Currently only for the `handle` tool. The editor is not extended to deal with other point-binding tools yet.
+
+## `c_addControlPoint(obj, controlPoint)`
+
+## `c_finishHandle(obj, point)`
+
 
 # Mouse interactions after the object is constructed
 
