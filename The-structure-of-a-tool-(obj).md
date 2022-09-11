@@ -16,7 +16,7 @@ An object (called the "instance" below) with a property `type` being the id of t
 
 # Add controls to the parameter box
 
-If the tool has some parameters to be adjusted by the user, the following function is implemented.
+If the tool has some parameters to be adjusted by the user, the following method is implemented.
 
 ## `p_box(obj, elem)`
 
@@ -67,12 +67,29 @@ Similar to `c_mousedown`. Called when `mouseup` occurs on the view when the user
 
 # Control point binding when constructing the object
 
-Currently only for the `handle` tool. The editor is not extended to deal with other point-binding tools yet.
+These methods are currently only for the special `handle` tool, which is not on the toolbar, but is created with the user holds Ctrl and clicks some control points. There may be other point-binding tools in the future, but the editor is not yet extended to support this.
 
 ## `c_addControlPoint(obj, controlPoint)`
 
+**Arguments**
+
+  1. `obj`: The object instance.
+  2. controlPoint (control point): The control point to be bound.
+
+**Description**
+
+Called when the user binds a control point from another object (may not be of the same type) during the construction of `obj`.
+
 ## `c_finishHandle(obj, point)`
 
+**Arguments**
+
+  1. `obj`: The object instance.
+  2. `point` ([`graphs.point`](Graphs#graphspointx-y)): The point where the user place the handle.
+
+**Description**
+
+Called when the user finish binding control points from other objects.
 
 # Interactions with the user after the construction is done
 
