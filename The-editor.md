@@ -16,8 +16,14 @@ There can also be other properties set by the [`objTypes[id]`](The-structure-of-
 
 ## Control point
 
-Describing an object along with one of its mouse part. 
+Describing an object along with one of its mouse part.
 
+**Properties**
+
+- `targetObj_index` (integer): The index of the object in the global `objs` array. (Note that index-changing functions such as `removeObj` needs to modify all the control point objects in order to keep the index accurate.)
+- `mousePart` ([Mouse part](The-editor#mouse-part-dragging-part)): The mouse part corresponding to `objs[targetObj_index]`.
 
 ## Snapping data
+
+The temporary data stored in a mouse part when using the `snapToDirection` function.
 
