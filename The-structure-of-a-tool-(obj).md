@@ -60,7 +60,7 @@ In the construction stage, all mouse events from the editor are passed to here, 
 
 **Description**
 
-Called when `mousedown` occurs on the view when the user is constructing the object. The `obj` can be modified here (e.g. adding a control point).
+Called when `mousedown` occurs on the view during the construction stage of `obj`. The `obj` can be modified here (e.g. adding a control point).
 If the construction is done, set:
 ```javascript
 isConstructing = false;
@@ -68,11 +68,11 @@ isConstructing = false;
 then the construction stage will end.
 ## `c_mousemove(obj, mouse, ctrl, shift)`
 
-Similar to `c_mousedown`. Called when `mousemove` occurs on the view when the user is still constructing the object.
+Similar to `c_mousedown`. Called when `mousemove` occurs on the view during the construction stage of `obj`.
 
 ## `c_mouseup(obj, mouse, ctrl, shift)`
 
-Similar to `c_mousedown`. Called when `mouseup` occurs on the view when the user is still constructing the object.
+Similar to `c_mousedown`. Called when `mouseup` occurs on the view during the construction stage of `obj`.
 
 # Binding control points from other objects
 
