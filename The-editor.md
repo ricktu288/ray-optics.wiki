@@ -4,11 +4,12 @@ Describing a part of an object that the mouse interacts with.
 
 **Properties**
 
-- `part` (integer): An indication of the part. The value is set by the corresponding [`objTypes[id]`](The-structure-of-a-tool-(obj)). For example, `1` may indicate the mouse interaction with the first control point of the object. The special value `0` is recognized by the editor, indicating that the mouse is dragging the entire object.
+- `part` (integer): An indication of the part. The values are chosen by the corresponding [`objTypes[id]`](The-structure-of-a-tool-(obj)). For example, `1` may indicate the mouse interaction with the first control point of the object. However, there is a special value `0` is recognized by the editor, indicating that the mouse is dragging the entire object, so that the cloning feature (when holding Ctrl) can work.
 - `targetPoint` ([`graphs.point`](Graphs#graphspointx-y)): If this property is set, then the mouse part describes a control point with specific coordinates. This is recognized by the editor so that it can be used for popping up the coordinate box (when the user double-clicks or right-clicks such a point), or binding to a handle (when the user holds Ctrl and clicks such a point).
 - `targetPoint_` ([`graphs.point`](Graphs#graphspointx-y)): If this property is set instead of setting `targetPoint`, then the point will not be used for the coordinate box or handle, but is still recognized by the editor when deciding which part of which object the user want to interact with.
 - `snapData` ([snapping data](The-editor#snapping-data)): If the corresponding [`objTypes[id]`](The-structure-of-a-tool-(obj)) calls the `snapToDirection` function, then this is used to store the temporary data for snapping during the mouse interaction.
-
+- `hasDuplicated` (boolean): Indicate whether the object is cloned (if the user holds Ctrl) during the dragging. Only effective if `part == 0`. This is only set by the editor.
+- `originalObj` ([object instance](The-structure-of-a-tool-(obj))): The status of the object before the interacting starts.
 
 ## Control point
 
