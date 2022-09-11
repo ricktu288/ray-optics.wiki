@@ -74,7 +74,7 @@ Similar to `c_mousedown`. Called when `mousemove` occurs on the view when the us
 
 Similar to `c_mousedown`. Called when `mouseup` occurs on the view when the user is still constructing the object.
 
-# Binding control points from other objects when constructing the object
+# Binding control points from other objects
 
 These methods are currently only for the special `handle` tool, which is not on the toolbar, but is created with the user holds Ctrl and clicks some control points. There may be other point-binding tools in the future, but the editor is not yet extended to support this.
 
