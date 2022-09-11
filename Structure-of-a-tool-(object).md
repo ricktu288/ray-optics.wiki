@@ -4,7 +4,7 @@
 
 **Arguments**
 
-  1. `mouse` [`graphs.point`](wiki/Graphs#graphspointx-y) The position of the mouse.
+  1. `mouse` [`graphs.point`](Graphs#graphspointx-y) The position of the mouse.
 
 **Description**
 
