@@ -98,7 +98,7 @@ Called when the user binds a control point from another object (may not be of th
 
 **Description**
 
-Called when the user ends the binding stage (place a handle) by clicking the empty space.
+Called when the user ends the binding stage for `obj` by clicking the empty space.
 
 # Interactions with the user after the construction is done
 
