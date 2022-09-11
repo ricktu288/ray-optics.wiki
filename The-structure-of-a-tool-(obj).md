@@ -27,16 +27,17 @@ If the tool has some parameters to be adjusted by the user, the following functi
 
 **Description**
 
-Called when the user selects `obj` (it is selected automatically when the user creates it), and to create the controls in the parameter box.
+Called when the user selects `obj` (it is selected automatically when the user creates it, so the construction may or may not be completed at this stage), to create the controls in the parameter box.
 
 Here `createNumberAttr`, `createStringAttr` and `createBooleanAttr` can be called to create the control, or directly append child to `elem`.
-The events of the control is bound to some callback functions here.
+The events of the control is bound to some callback functions here, but is wrapped as
 ```javascript
 setAttr(function(obj) {
   // Modify obj here
 });
 ```
-In order for the "Apply to All" option to work, the callback contains an `obj` argument which may or may not be the same instance "`obj`", but are of the same type.
+(For `createNumberAttr`, etc., the `setAttr` is called internally.)
+If the user turn on "Apply to All", then the `obj` argument of the callback may not be the same instance "`obj`", but are of the same type.
 
 # Mouse interactions during the construction of the object
 
@@ -51,11 +52,8 @@ In order for the "Apply to All" option to work, the callback contains an `obj` a
 
 **Description**
 
-Called when `mousedown` occurs on the view when the user is still constructing the object. Modify `obj` here if necessary. An example of adding a control point to `obj` is:
-```javascript
-obj.some_control_point = mouse;
-```
-If the constructing is done, set:
+Called when `mousedown` occurs on the view when the user is constructing the object. The `obj` can be modified here (e.g. adding a control point).
+If the construction is done, set:
 ```javascript
 isConstructing = false;
 ```
