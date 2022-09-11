@@ -83,7 +83,7 @@ These methods are currently only implemented by the [`handle`](../tree/master/si
 **Arguments**
 
   1. `obj`: The object instance.
-  2. controlPoint ([control point](The-editor#control-point)): The control point to be bound.
+  2. `controlPoint` ([control point](The-editor#control-point)): The control point to be bound.
 
 **Description**
 
