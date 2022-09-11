@@ -76,7 +76,7 @@ Similar to `c_mousedown`. Called when `mouseup` occurs on the view when the user
 
 # Binding control points from other objects
 
-These methods are currently only for the special `handle` tool, which is not on the toolbar, but is created with the user holds Ctrl and clicks some control points. There may be other point-binding tools in the future, but the editor is not yet extended to support this.
+These methods are currently only implemented by the [`handle`](../tree/master/simulator/js/objs/handle.js) tool (which is not on the toolbar, but is created with the user holds Ctrl and clicks some control points). There may be other point-binding tools in the future, but the editor is not yet extended to support this.
 
 ## `c_addControlPoint(obj, controlPoint)`
 
@@ -87,7 +87,7 @@ These methods are currently only for the special `handle` tool, which is not on 
 
 **Description**
 
-Called when the user binds a control point from another object (may not be of the same type) during the construction of `obj`.
+Called when the user binds a control point from another object (may not be of the same type) to `obj`.
 
 ## `c_finishHandle(obj, point)`
 
