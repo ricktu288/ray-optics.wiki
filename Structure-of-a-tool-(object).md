@@ -4,8 +4,7 @@
 
 **Arguments**
 
-  1. `mouse` (`graphs.point`) 
-The position of the mouse
+  1. `mouse` (`graphs.point`) The position of the mouse.
 
 **Description**
 
@@ -50,23 +49,34 @@ setAttr(function(obj) {
 
 # Mouse interactions when constructing the object
 
-If your object has the shape of a line segment, then you can inherit this part entirely from `objTypes['lineobj']`. Or you may look at if there are existing objTypes your tool can inherit.
+If your object has the shape of a line segment, then you can inherit `c_mousedown`, `c_mousemove` and `c_mouseup` entirely from `objTypes['lineobj']`. Or you may look at if there are existing objTypes your tool can inherit.
 
+## `c_mousedown(obj, mouse, ctrl, shift)`
+
+**Arguments**
+
+  1. `obj` The object instance.
+  2. `mouse` (`graphs.point`) The position of the mouse.
+  3. `ctrl` (boolean) Whether the user is holding the Ctrl key.
+  3. `Shift` (boolean) Whether the user is holding the Shift key.
+
+**Description**
+
+Called when mousedown occurs on the view when the user is still constructing the object. Modify `obj` here if necessary. An example of adding a control point to `obj` is:
 ```javascript
-c_mousedown: function(obj, mouse) {
-  // Called when mousedown occurs on the view when the user is still constructing the object. Modify obj here if necessary. No return value is needed. An example of adding a control point to obj is:
-  obj.some_control_point = mouse;
-  draw(); // Call to redraw the canvas.
-  // If the constructing is done, set:
-  isConstructing = false;
-},
-c_mousemove: function(obj, mouse, ctrl, shift) {
-  // Similar to c_mousedown. You can access whether the user is holding the ctrl and the shift keys.
-},
-c_mousedown: function(obj, mouse) {
-  // Similar to c_mousedown.
-},
+obj.some_control_point = mouse;
 ```
+If the constructing is done, set:
+```javascript
+isConstructing = false;
+```
+## `c_mousemove(obj, mouse, ctrl, shift)`
+
+Similar to `c_mousedown`. Called when mousemove occurs on the view when the user is still constructing the object.
+
+## `c_mousedown(obj, mouse, ctrl, shift)`
+
+Similar to `c_mousedown`. Called when mouseup occurs on the view when the user is still constructing the object.
 
 # Mouse interactions after the object is constructed
 
