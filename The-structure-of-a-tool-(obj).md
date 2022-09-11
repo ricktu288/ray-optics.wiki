@@ -94,11 +94,11 @@ Called when the user binds a control point from another object (may not be of th
 **Arguments**
 
   1. `obj`: The object instance.
-  2. `point` ([`graphs.point`](Graphs#graphspointx-y)): The point where the user place the handle.
+  2. `point` ([`graphs.point`](Graphs#graphspointx-y)): The point where the user clicks.
 
 **Description**
 
-Called when the user finish binding control points from other objects.
+Called when the user ends the binding stage (place a handle) by clicking the empty space.
 
 # Interactions with the user after the construction is done
 
