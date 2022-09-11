@@ -8,14 +8,11 @@
 
 **Description**
 
-Return the initial status of the object when the user first click the view to create it (the construction may or may not be completed at this stage).
+Called when the user click the view to create a new instance of the object (the construction may or may not be completed at this stage).
 
 **Return**
 
-An object (called the "instance" below) with a property `type` being the id of the tool, and other custom data (can be added or modified later). For example:
-```javascript
-{type: 'id_of_the_tool', p1: mouse, p2: mouse, property_name: default_value}
-```
+An object (called the "instance" below) with a property `type` being the id of the tool, and other custom data. The data are not required to be created at this stage, and can be added at later interaction.
 
 # Add controls to the parameter box
 
@@ -30,33 +27,27 @@ If the tool has some parameters to be adjusted by the user, the following functi
 
 **Description**
 
-Called when the user selects `obj`, and to create the controls in the parameter box.
-To create a slider, use
+Called when the user selects `obj` (it is selected automatically when the user creates it), and to create the controls in the parameter box.
 
-```javascript
-createNumberAttr(getMsg('locale_key_for_slider_name'), the_minimum_value, the_maximum_value, the_step_for_the_slider, obj.property_name, function(obj, value) {
-  obj.property_name = value;
-}, elem);
-```
-`createStringAttr` and `createBooleanAttr` can be used similarly (without the min, max and step).
-
-To create custom HTML, append children to `elem` and use the following to change properties in event callbacks:
+Here `createNumberAttr`, `createStringAttr` and `createBooleanAttr` can be called to create the control, or directly append child to `elem`.
+The events of the control is bound to some callback functions here.
 ```javascript
 setAttr(function(obj) {
   // Modify obj here
 });
 ```
+In order for the "Apply to All" option to work, the callback contains an `obj` argument which may or may not be the same instance "`obj`", but are of the same type.
 
-# Mouse interactions when constructing the object
+# Mouse interactions during the construction of the object
 
 ## `c_mousedown(obj, mouse, ctrl, shift)`
 
 **Arguments**
 
   1. `obj`: The object instance.
-  2. `mouse`: ([`graphs.point`](Graphs#graphspointx-y)) The position of the mouse.
-  3. `ctrl` (boolean) Whether the user is holding the Ctrl key.
-  3. `Shift` (boolean) Whether the user is holding the Shift key.
+  2. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): The position of the mouse.
+  3. `ctrl` (boolean): Whether the user is holding the Ctrl key.
+  3. `Shift` (boolean): Whether the user is holding the Shift key.
 
 **Description**
 
@@ -85,14 +76,26 @@ Currently only for the `handle` tool. The editor is not extended to deal with ot
 ## `c_finishHandle(obj, point)`
 
 
-# Mouse interactions after the object is constructed
+# Interactions with the user after the construction is done
+
+## `move(obj, diffX, diffY)`
+
+**Arguments**
+
+  1. `obj`: The object instance.
+  2. `diffX` (number): The shift in x-coordinate
+  3. `diffY` (number): The shift in y-coordinate
+
+**Description**
+
+Move the position of `obj` by (`diffX`, `diffY`).
 
 ```javascript
 move: function(obj, diffX, diffY) {
   // Move the position of obj by (diffX, diffY). An example of moving a point is
   obj.some_control_point.x += diffX;
   obj.some_control_point.y += diffY;
-  // Make sure all control points are moved. No return value is needed.
+
 },
 clicked: function(obj, mouse_nogrid, mouse, draggingPart) {
   // Called when need to check whether the mouse is on the object, and if so, which part of it the user would be dragging if the user really clicked it. Note that this method may be called even if no click is actually performed.
