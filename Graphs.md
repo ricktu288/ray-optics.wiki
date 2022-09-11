@@ -1,4 +1,4 @@
-# `graphs.point(x, y)`
+## `graphs.point(x, y)`
 Describing a point in the view.
 
 **Properties**
