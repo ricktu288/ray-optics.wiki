@@ -17,9 +17,9 @@ An object (called the "instance" below) with a property `type` being the id of t
 {type: 'id_of_the_tool', p1: mouse, p2: mouse, property_name: default_value}
 ```
 
-# The parameter box
+# Adding controls to the parameter box
 
-If the tool has some properties to be adjusted by the user, the following function is implemented.
+If the tool has some parameters to be adjusted by the user, the following function is implemented.
 
 ## `p_box(obj, elem)`
 
