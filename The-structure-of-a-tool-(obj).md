@@ -14,7 +14,7 @@ The "instance" object created by the tool, which contains coordinates and other 
 
 **Description**
 
-Called when the user click the view to create a new instance of the object (the construction may or may not be completed at this stage).
+Called when the user click the view to create a new instance of this type of object (the construction may or may not be completed at this stage).
 
 **Return**
 
