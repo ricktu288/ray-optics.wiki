@@ -1,5 +1,5 @@
 ## `graphs.point(x, y)`
-Describing a point in the view.
+A JavaScript object describing a point in the view.
 
 **Properties**
 
