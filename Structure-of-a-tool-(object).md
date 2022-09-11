@@ -4,7 +4,7 @@
 
 **Arguments**
 
-  1. `mouse` [`graphs.point`](Graphs#graphspointx-y) The position of the mouse.
+  1. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): The position of the mouse.
 
 **Description**
 
@@ -12,7 +12,7 @@ Return the initial status of the object when the user first click the view to cr
 
 **Return**
 
-An object ("instance") with a property `type` being the id of the tool, and other custom data. For example:
+An object (called the "instance" below) with a property `type` being the id of the tool, and other custom data (can be added or modified later). For example:
 ```javascript
 {type: 'id_of_the_tool', p1: mouse, p2: mouse, property_name: default_value}
 ```
@@ -25,12 +25,12 @@ If the tool has some properties to be adjusted by the user, the following functi
 
 **Arguments**
 
-  1. `obj` The object instance
-  2. `elem` The HTML element of the parameter box.
+  1. `obj`: The object instance
+  2. `elem`: The HTML element of the parameter box.
 
 **Description**
 
-Called when the user select `obj`, and to create the controls in the parameter box.
+Called when the user selects `obj`, and to create the controls in the parameter box.
 To create a slider, use
 
 ```javascript
@@ -53,8 +53,8 @@ setAttr(function(obj) {
 
 **Arguments**
 
-  1. `obj` The object instance.
-  2. `mouse` (`graphs.point`) The position of the mouse.
+  1. `obj`: The object instance.
+  2. `mouse`: ([`graphs.point`](Graphs#graphspointx-y)) The position of the mouse.
   3. `ctrl` (boolean) Whether the user is holding the Ctrl key.
   3. `Shift` (boolean) Whether the user is holding the Shift key.
 
