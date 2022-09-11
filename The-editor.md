@@ -5,7 +5,10 @@ Describing a part of an object that the mouse interacts with.
 **Properties**
 
 - `part` (integer): An indication of the part. The value is set by the corresponding `objTypes`. For example, `1` may indicate the mouse interaction with the first control point of the object. The special value `0` is recognized by the editor, indicating that the mouse is dragging the entire object.
-- targetPoint ([`graphs.point`](Graphs#graphspointx-y)): If this property is set, then the mouse part describes a control point with specific coordinates. This is recognized by the editor so that it can be used for popping up the coordinate box (when the user double-clicks or right-clicks such a point), or binding to a handle (when the user holds Ctrl and clicks such a point).
+- `targetPoint` ([`graphs.point`](Graphs#graphspointx-y)): If this property is set, then the mouse part describes a control point with specific coordinates. This is recognized by the editor so that it can be used for popping up the coordinate box (when the user double-clicks or right-clicks such a point), or binding to a handle (when the user holds Ctrl and clicks such a point).
+- `targetPoint_` ([`graphs.point`](Graphs#graphspointx-y)): If this property is set instead of setting `targetPoint`, then the point will not be used for the coordinate box or handle, but is still recognized by the editor when deciding which part of which object the user want to interact with.
+- `snapData` (snapping data): If the corresponding `objTypes` calls the `snapToDirection` function, then this is used to store the temporary data for snapping during the mouse interaction.
+
 
 ## Control point
 
