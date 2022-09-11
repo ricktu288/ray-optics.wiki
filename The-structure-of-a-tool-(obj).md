@@ -1,4 +1,4 @@
-A tool is described by a JavaScript object stored in `objTypes['id_of_the_tool']`. The methods of this JavaScript object is described below.
+A tool is described by a JavaScript object stored in `objTypes['id_of_the_tool']` in the global scope. The methods of this JavaScript object is described below. The "instance" object created by the tool, which contains coordinates and other parameters, will be stored (by the editor) in the array `objs` in the global scope, containing all of the objects currently in the scene. The instance object is converted to/from JSON during save/open/restore/undo/redo/cloning, so should be a pure object without class instance, methods, and multiple references.
 
 # Initialization
 
