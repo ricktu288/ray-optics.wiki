@@ -1,5 +1,8 @@
 [`graphs.js`](blob/master/simulator/js/graphs.js) defines some geometric figures and some geometric functions, and [`canvasPainter.js`](blob/master/simulator/js/canvasPainter.js) provides a method to draw such figures on the view.
 
+These were originally from a separate project, intended to be a straightedge-and-compass construction library for geometric education purpose, and is only used by Ray Optics Simulation as a convenient toolbox. As a result, the objects and functions are not tailored for this app, and looks very incomplete.
+
+
 ## `graphs.point(x, y)`
 Describing a point in the view.
 
@@ -31,3 +34,9 @@ Describing a line segment in the view.
 
 - `p1` ([`graphs.point`](Graphs#graphspointx-y)): The first endpoint of the segment.
 - `p2` ([`graphs.point`](Graphs#graphspointx-y)): The second endpoint of the ray.
+
+## `graphs.circle(c, r)`
+Describing a circle in the view.
+- `c` ([`graphs.point`](Graphs#graphspointx-y)): The center of the circle.
+- `r` (number): The radius of the circle.
+
