@@ -18,7 +18,7 @@ Called when the user click the view to create a new instance of this type of obj
 
 **Return**
 
-An object (called the "instance" below) with a property `type` being the id of the tool, and other custom data. The data are not required to be created at this stage, and can be added at later interaction.
+An object with a property `type` being the id of the tool, and other custom data. The data are not required to be created at this stage, and can be added at later interaction.
 
 # Add controls to the parameter box
 
