@@ -35,8 +35,8 @@ If the tool has some parameters to be adjusted by the user, the following method
 
 Called when the user selects `obj` (it is selected automatically when the user creates it, so the construction may not be completed at this stage). Create the controls in the parameter box `elem`.
 
-Here `createNumberAttr`, `createStringAttr` and `createBooleanAttr` can be called to create the control, or directly append child to `elem`.
-The events of the control is bound to some callback functions here, but is wrapped as
+The functions in [`parameterBox.js`](The-parameter-box#createnumberattrlabel-min-max-step-value-func-elem) are called to create the control. It is also possible to directly append child to `elem`.
+The events of the control will be bound to some callback functions here, but is wrapped as
 ```javascript
 setAttr(function(obj) {
   // Modify obj here
