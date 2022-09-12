@@ -11,3 +11,4 @@ Describing an (optical) ray in the simulator. It is a [`graphs.ray`](Graphs#grap
 - `wavelength` (number): The wavelength of the ray in nanometers. Only has effect in color mode, and is currently only for simulating colors and aberration.
 - `gap` (boolean): Described whether the ray is the first ray in a bunch of "continuous" rays. This is for the detection of images to work correctly. The intersection of two rays is considered as a candidate of an image only if the second ray has `gap == false`.
 - `isNew` (boolean): Described whether the ray is just emitted by a source. This is to avoid drawing trivial initial extensions in the "Extended rays" mode.
+- `exist` (boolean): Described whether the ray has not been absorbed (when interact with some object).
