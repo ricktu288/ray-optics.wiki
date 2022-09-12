@@ -170,6 +170,8 @@ When the scene is being exported to SVG, `ctx` is temporarily replaced by that p
 
 # Interactions with the simulator
 
+If the object is an optical element, some of the followings are implemented.
+
 ## `shoot(obj)`
 
 **Arguments**
@@ -187,7 +189,7 @@ The ray density is accessed with [`getRayDensity`](The-simulator#getraydensity),
 **Arguments**
 
   1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
-  2. `ray` ([ray](The-simulator#ray)): The ray shot on `obj`
+  2. `ray` ([ray](The-simulator#ray)): The ray to be tested.
 
 **Description**
 
@@ -228,4 +230,24 @@ totalTruncation += neglected_intensity_of_s_polarization + neglected_intensity_o
 ```
 If the incoming rays are in a "continuous" bunch and that the intensity of the outgoing rays becomes too small, such that the color rendering will be inaccurate, the rays may be re-grouped according to `!ray.gap && rayIndex % n == 0`.
 
-If two or more objects with `supportSurfaceMerging == true` has overlapping surfaces (often acheived by using the grid), and if a ray shot on those surfaces together, only one of the object will be have the `shot` being called, and the others objects will be in the `surfaceMerging_objs` argument. In this case, this function must also deal with the combination of the surface before calculate the actual interaction. Note that treating them as two very close surfaces does not work. This is an essential discontinuity of ray optics. In reality, this discontinuity is smoothed out at the scale of the wavelength, but this is not the purpose of this simulation.
+If two or more objects with `supportSurfaceMerging == true` has overlapping surfaces (often acheived by using the grid), and if a ray shot on those surfaces together, only one of the object will be have the `shot` being called, and the other objects will be in the `surfaceMerging_objs` argument. In this case, this function must also deal with the combination of the surface before calculate the actual interaction (see below). Note that treating them as two very close surfaces does not work. This is an essential discontinuity of ray optics. In reality, this discontinuity is smoothed out at the scale of the wavelength, but this is not the purpose of this simulation.
+
+# Merging surface into other objects
+
+If the object has `supportSurfaceMerging == true` (currently only for refractors), the following is implemented.
+
+## `getShotType(obj, ray)`
+
+**Arguments**
+
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  2. `ray` ([ray](The-simulator#ray)): The ray shot on `obj`.
+
+**Description**
+
+Called by `shot` of another object with `supportSurfaceMerging == true` and is merging the surface of `obj` to that object. Calculate whether the direction of the ray is from inside or from the outside (of `obj`, a refractor).
+
+**Return**
+
+Return `1` if from inside to outside, `-1` if from outside to inside, `0` if equivalent to not shot on the obj (this is the case if two surfaces from `obj` itself overlaps at the shot point), `2` for complicating situation (such as the ray is parallel to the surface or shot as a curp point).
+
