@@ -33,7 +33,7 @@ If the tool has some parameters to be adjusted by the user, the following method
 
 **Description**
 
-Called when the user selects `obj` (it is selected automatically when the user creates it, so the construction may not be completed at this stage). Create the controls in the parameter box `elem`.
+Called when the user selects `obj` (it is selected automatically when the user creates it, so the construction may not be completed at this stage). Create the controls in the parameter box `elem`. The global boolean variable `colorMode` is used to decide whether some color-related parameters are to be shown.
 
 The functions in [`parameterBox.js`](The-parameter-box#createnumberattrlabel-min-max-step-value-func-elem) are called to create the control. It is also possible to directly append child to `elem`.
 The events of the control will be bound to some callback functions here, but is wrapped as
@@ -45,7 +45,7 @@ setAttr(function(obj) {
 (For `createNumberAttr`, etc., the `setAttr` is called internally.)
 If the user turn on "Apply to All", then the `obj` argument of the callback may not be the same instance "`obj`", but are of the same type.
 
-the global boolean variable `colorMode` is used to decide whether some color-related parameters are to be shown.
+
 For values with different convention (e.g. the sign of the focal length of a curved mirror), the settings is also created on the parameter box, even if they are actually global settings rather than a parameter of the object.
 
 # Mouse interactions during the construction stage
@@ -182,35 +182,34 @@ Called when the simulator is to start the rendering of rays. Creates the initial
 
 The ray density is accessed with [`getRayDensity`](The-simulator#getraydensity), and the global boolean variable `colorMode` is used to decide whether the wavelength should be set of the rays.
 
+## `rayIntersection(obj, ray)`
+
+**Arguments**
+
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  2. `ray` ([ray](The-simulator#ray)): The ray shot on `obj`
+
+**Description**
+
+Called when ray is to be tested whether it intersects with obj. Find whether they interset and find the nearset intersection if so.
+
+**Return**
+
+If `obj` and  `ray` intersects, return a [`graphs.point`](Graphs#graphspointx-y) of the nearset intersection (the point at which `ray` will first shoot on assuming that there are no anything other than `obj` in the scene). Otherwise, return nothing.
 
 ## `shot(obj, ray, rayIndex, rp)`
 
-```javascript
-// If your object is a light source, include the following method:
-shoot: function(obj) {
-  // Called when the object is to shoot rays. For each rays to be shot, use the following:
-  var ray1 = graphs.ray(initial_point, second_point_to_indicate_direction); // The points can be created by graphs.point(x, y).
-  ray1.brightness_s = intensity_of_s_polarization;
-  ray1.brightness_p = intensity_of_p_polarization;
-  // Note that the alpha value when the ray is drawn is the sum of them.
-  if (colorMode) {
-    ray1.wavelength = wavelength_for_color_simulation;
-  }
-  ray1.gap = true; // True if it is the first ray in a bunch of rays shot by the object, false otherwise. This is for the detection of images to work currectly.
-  ray1.isNew = true;
-  addRay(ray1);
-},
+**Arguments**
 
-// If your object is a device that interacts with incoming light, include the following two methods:
-// For the detection of intersection with an incoming ray, if your object has a shape of a line segment, use
-rayIntersection: objTypes['lineobj'].rayIntersection,
-// Or you may look at if there are existing objTypes your tool can inherit. Otherwise, you need to implement your own:
-rayIntersection: function(obj, ray) {
-  // Called when ray is to be tested whether it intersects with obj. The origin of the ray is at (ray.p1.x, ray.p1.y), with a second point (ray.p2.x, ray.p2.y) indicating its direction. Return the intersection point which is nearest the origin of the ray. Return nothing if there is no intersection.
-  // You can use the geometric functions in the object "graphs" to help calculate the intersection.
-  // If the intersection is calculated to be at (x, y), you may use:
-  return graphs.point(x, y);
-},
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  2. `ray` ([ray](The-simulator#ray)): The ray shot on `obj`
+  3. `rayIndex` (integer): The index of the ray in the array of all rays currently in the scene in the simulator.
+  4. `rp` ([`graphs.point`](Graphs#graphspointx-y)): The point of `obj` at which `ray` is shot on.
+
+
+
+```javascript
+
 shot: function(obj, ray, rayIndex, rp) {
   // Called when ray has been calculated to be shot on obj at the intersection rp and the interaction between ray and obj is to be performed. You should modify the ray or create more rays here. No return value is needed.
   // NOTE: If your object contains some refracting surface, You may need the "surface merging" feature so that if there is another surface overlapping with it, the interaction will only be calculated once with the two (or even more) surfaces combined. Note that treating them as two very close surfaces does not work. This is an essential discontinuity of ray optics. (In reality, this discontinuity is smoothed out at the scale of the wavelength, but this is not the purpose of this simulation.) However, the "surface merging" feature is very complicated (search for "Merging" in index.js). If you don't want to deal with it, you can choose to parametrize your surface with lines and circular arcs, and let the rayIntersection, shot, along with some other methods be inherited from objTypes['refractor']. See objTypes['sphericallens'] in index.js for an example.
