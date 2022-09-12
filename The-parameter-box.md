@@ -22,7 +22,7 @@ Create a number slider along with a label and an input box in `elem`.
 
   1. `label` (String): The label of the text box, usually `getMsg('locale_key')` is used.
   5. `value` (string): The initial text. (Not the default text, but the current text when the user selects the object.)
-  6. `func` (`function(obj, value)`): The callback function when the number changes, internally wrapped with `setAttr`. `obj` ([object instance](The-structure-of-a-tool-(obj))) is the object instance to update the text of (not necessary the selected object if "Apply to All" is on), and value (string) is the text of the text box.
+  6. `func` (`function(obj, value)`): The callback function when the text changes, internally wrapped with `setAttr`. `obj` ([object instance](The-structure-of-a-tool-(obj))) is the object instance to update the text of (not necessary the selected object if "Apply to All" is on), and value (string) is the text of the text box.
   7. `elem` (HTML element): The element where the controls are created as children.
 
 **Description**
@@ -50,5 +50,5 @@ Create a checkbox with a label in `elem`.
 
 **Description**
 
-Called `func` with the selected object if
+Called `func` with the selected object if "Apply to All" is not checked. Called with all object instances of the same type as the selected object if "Apply to All" is checked.
 
