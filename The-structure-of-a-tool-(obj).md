@@ -45,6 +45,9 @@ setAttr(function(obj) {
 (For `createNumberAttr`, etc., the `setAttr` is called internally.)
 If the user turn on "Apply to All", then the `obj` argument of the callback may not be the same instance "`obj`", but are of the same type.
 
+the global boolean variable `colorMode` is used to decide whether some color-related parameters are to be shown.
+For values with different convention (e.g. the sign of the focal length of a curved mirror), the settings is also created on the parameter box, even if they are actually global settings rather than a parameter of the object.
+
 # Mouse interactions during the construction stage
 
 In the construction stage, all mouse events from the editor are passed to here, so that the user can click on several point, or drag on the view, to construct the object.
@@ -60,7 +63,7 @@ In the construction stage, all mouse events from the editor are passed to here, 
 
 **Description**
 
-Called when `mousedown` occurs on the view during the construction stage of `obj`. The `obj` can be modified here (e.g. adding a control point).
+Called when `mousedown` occurs on the view during the construction stage of `obj`. The `obj` can be modified here (e.g. adding a control point). The point where the construction starts is available as `constructionPoint` in the global scope.
 If the construction is done, set:
 ```javascript
 isConstructing = false;
@@ -168,6 +171,17 @@ When the scene is being exported to SVG, `ctx` is temporarily replaced by that p
 # Interactions with the simulator
 
 ## `shoot(obj)`
+
+**Arguments**
+
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+
+**Description**
+
+Called when the simulator is to start the rendering of rays. Creates the initial rays and add them to the simulator with [`addRay`](The-simulator#addrayray). Implemented only by light sources.
+
+The ray density is accessed with [`getRayDensity`](The-simulator#getraydensity), and the global boolean variable `colorMode` is used to decide whether the wavelength should be set of the rays.
+
 
 ## `shot(obj, ray, rayIndex, rp)`
 
