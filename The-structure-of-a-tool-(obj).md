@@ -121,7 +121,19 @@ Called when the user use arrow keys to move the object. Move the position of `ob
   1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
   2. `mouse_nogrid` ([`graphs.point`](Graphs#graphspointx-y)): the real position of the mouse (without snapping to grid).
   3. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): the position of the mouse, snapped to grid if "snap to grid" is on.
-  4. `draggingPart` ([mouse part](The-editor#mouse-part-dragging-part)): The mouse part to be set by this function in case that the mouse can interact with that part of `obj`.
+  4. `draggingPart` ([mouse part](The-editor#mouse-part-dragging-part)): The mouse part, originally and empty object, to be set by this function in case that the mouse can interact with that part of `obj`.
+
+**Description**
+
+Called when need to check whether the mouse can interact with `obj`, and if so, which part of it the user would be dragging if the user really clicked it. Note that this method may be called even if no click is actually performed.
+`mouseOnPoint(mouse_nogrid, some_point)` and `mouseOnSegment(mouse_nogrid, some_segment)` can be used to test if the mouse is on the point or the segment.
+
+In case that the mouse can interact with some part of `obj`, `draggingPart` should be set by this function to tell the editor about the information of the part. See [mouse part](The-editor#mouse-part-dragging-part) for the properties to be set.
+
+**Return**
+
+A boolean indicating whether some interaction can happen
+
 
 ```javascript
 clicked: function(obj, mouse_nogrid, mouse, draggingPart) {
