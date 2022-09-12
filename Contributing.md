@@ -2,7 +2,7 @@ Contributions are welcome. Possible contribution includes but not limited to the
 
 # Contributing a Tool
 
-See [The stucture of a tool](The-structure-of-a-tool-(obj)). The codes of the existing tools are in [`simulator/js/objs`](../tree/simulator/js/objs). See the README there for a correspondence with the name of the tool on the toolbar.
+See [the structure of a tool](The-structure-of-a-tool-(obj)). The codes of the existing tools are in [`simulator/js/objs`](../tree/master/simulator/js/objs). See the README there for a correspondence with the name of the tool on the toolbar.
 
 ## A way to quickly test your own tools
 
