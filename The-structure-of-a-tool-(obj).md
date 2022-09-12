@@ -232,7 +232,7 @@ If the incoming rays are in a "continuous" bunch and that the intensity of the o
 
 If two or more objects with `supportSurfaceMerging == true` has overlapping surfaces (often acheived by using the grid), and if a ray shot on those surfaces together, only one of the object will be have the `shot` being called, and the other objects will be in the `surfaceMerging_objs` argument. In this case, this function must also deal with the combination of the surface before calculate the actual interaction (see below). Note that treating them as two very close surfaces does not work. This is an essential discontinuity of ray optics. In reality, this discontinuity is smoothed out at the scale of the wavelength, but this is not the purpose of this simulation.
 
-# Merging surface into other objects
+# Interacting with surface-merging objects
 
 If the object has `supportSurfaceMerging == true` (currently only for refractors), the following is implemented.
 
@@ -249,5 +249,5 @@ Called by `shot` of another object with `supportSurfaceMerging == true` and is m
 
 **Return**
 
-Return `1` if from inside to outside, `-1` if from outside to inside, `0` if equivalent to not shot on the obj (this is the case if two surfaces from `obj` itself overlaps at the shot point), `2` for complicating situation (such as the ray is parallel to the surface or shot as a curp point).
+Return `1` if from inside to outside, `-1` if from outside to inside, `0` if equivalent to not shot on the obj (this is the case if two surfaces from `obj` itself overlaps at the shot point), `2` for complicated situation (such as the ray is parallel to the surface or shot as a cusp point).
 
