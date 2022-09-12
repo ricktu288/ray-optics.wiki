@@ -191,7 +191,7 @@ The ray density is accessed with [`getRayDensity`](The-simulator#getraydensity),
 
 **Description**
 
-Called when ray is to be tested whether it intersects with obj. Find whether they interset and find the nearset intersection if so.
+Called when ray is to be tested whether it intersects with obj. Find whether they interset and find the nearset intersection if so. Implemented only by optical elements that affects or detect rays.
 
 **Return**
 
@@ -204,9 +204,27 @@ If `obj` and  `ray` intersects, return a [`graphs.point`](Graphs#graphspointx-y)
   1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
   2. `ray` ([ray](The-simulator#ray)): The ray shot on `obj`
   3. `rayIndex` (integer): The index of the ray in the array of all rays currently in the scene in the simulator.
-  4. `rp` ([`graphs.point`](Graphs#graphspointx-y)): The point of `obj` at which `ray` is shot on.
+  4. `rp` ([`graphs.point`](Graphs#graphspointx-y)): The point of `obj` at which `ray` is shot on (which has been calculated in `rayIntersection`).
 
+**Description**
 
+Called when `ray` has been calculated to be shot on `obj` at the intersection `rp`. Perform the interaction between `ray` and `obj`. Implemented only by optical elements that affects or detect rays.
+
+`ray` must be motified here. If `ray` is to be absorbed, set:
+```javascript
+ray.exist = false;
+```
+If ray is to be shoot out again, `ray` is motified to become the outgoing ray. Note that even when `obj` only detect the ray without changing its direction (such as in a detector), `ray` is still modified so that `ray.p1` is the same as `rp`.
+If some other rays is generated (such as in a beamsplitter), [`addRay`](The-simulator#addrayray) to add the additional rays to the simulator.
+
+Sometimes keeping tracks of all the rays may result in infinite loop (such as in a glass). Depending on the situation, some rays with brightness below a certain threshold (such as 0.01) may be neglected. In this case, the following is used for the "detector" tool to estimate the error:
+```javascript
+totalTruncation += neglected_intensity_of_s_polarization + neglected_intensity_of_p_polarization;
+```
+  // If the incoming rays are in a continuous bunch, sometimes you may want to do something on every other incoming rays (or every nth). In such case, use:
+  if (!ray.gap && rayIndex % n == 0) {
+    // do something
+  }
 
 ```javascript
 
@@ -229,13 +247,5 @@ shot: function(obj, ray, rayIndex, rp) {
   ray1.brightness_p = intensity_of_p_polarization;
   ray1.gap = ray.gap;
   addRay(ray1);
-
-  // Sometimes keeping tracks of all the rays may result in infinite loop. Depending on the situation, some rays with brightness below a certain threshold (such as 0.01) may be neglected. If you neglect a ray, use the following code for the "detector" tool to estimate the error:
-  totalTruncation += neglected_intensity_of_s_polarization + neglected_intensity_of_p_polarization;
-
-  // If the incoming rays are in a continuous bunch, sometimes you may want to do something on every other incoming rays (or every nth). In such case, use:
-  if (!ray.gap && rayIndex % n == 0) {
-    // do something
-  }
 }
 ```
