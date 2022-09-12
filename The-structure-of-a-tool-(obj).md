@@ -217,35 +217,14 @@ ray.exist = false;
 If ray is to be shoot out again, `ray` is motified to become the outgoing ray. Note that even when `obj` only detect the ray without changing its direction (such as in a detector), `ray` is still modified so that `ray.p1` is the same as `rp`.
 If some other rays is generated (such as in a beamsplitter), [`addRay`](The-simulator#addrayray) to add the additional rays to the simulator.
 
-Sometimes keeping tracks of all the rays may result in infinite loop (such as in a glass). Depending on the situation, some rays with brightness below a certain threshold (such as 0.01) may be neglected. In this case, the following is used for the "detector" tool to estimate the error:
+Sometimes keeping tracks of all the rays may result in infinite loop (such as in a glass). Depending on the situation, some rays with brightness below a certain threshold (such as 0.01) may be neglected. In this case, the following is used so that the "detector" tool can estimate the error:
 ```javascript
 totalTruncation += neglected_intensity_of_s_polarization + neglected_intensity_of_p_polarization;
 ```
-  // If the incoming rays are in a continuous bunch, sometimes you may want to do something on every other incoming rays (or every nth). In such case, use:
-  if (!ray.gap && rayIndex % n == 0) {
-    // do something
-  }
+If the incoming rays are in a "continuous" bunch and that the intensity of the outgoing rays becomes too small, such that the color rendering will be inaccurate, the rays may be re-grouped according to `!ray.gap && rayIndex % n == 0`.
 
 ```javascript
 
 shot: function(obj, ray, rayIndex, rp) {
   // Called when ray has been calculated to be shot on obj at the intersection rp and the interaction between ray and obj is to be performed. You should modify the ray or create more rays here. No return value is needed.
   // NOTE: If your object contains some refracting surface, You may need the "surface merging" feature so that if there is another surface overlapping with it, the interaction will only be calculated once with the two (or even more) surfaces combined. Note that treating them as two very close surfaces does not work. This is an essential discontinuity of ray optics. (In reality, this discontinuity is smoothed out at the scale of the wavelength, but this is not the purpose of this simulation.) However, the "surface merging" feature is very complicated (search for "Merging" in index.js). If you don't want to deal with it, you can choose to parametrize your surface with lines and circular arcs, and let the rayIntersection, shot, along with some other methods be inherited from objTypes['refractor']. See objTypes['sphericallens'] in index.js for an example.
-
-  // To modify the original ray, you may use:
-  ray.p1 = new_initial_point; // Usually equals rp.
-  ray.p2 = graphs.point(x, y); // where (x, y) is the point indicating the new direction of the ray.
-  ray.brightness_s = new_intensity_of_s_polarization;
-  ray.brightness_p = new_intensity_of_p_polarization;
-  // Note that the alpha value when the ray is drawn is the sum of them.
-  // If the ray is to be absorbed, set:
-  ray.exist = false;
-
-  // To create a new ray, you may use:
-  var ray1 = graphs.ray(initial_point, second_point_to_indicate_direction); // The points can be created by graphs.point(x, y)
-  ray1.brightness_s = intensity_of_s_polarization;
-  ray1.brightness_p = intensity_of_p_polarization;
-  ray1.gap = ray.gap;
-  addRay(ray1);
-}
-```
