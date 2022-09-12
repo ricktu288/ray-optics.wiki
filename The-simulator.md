@@ -1,3 +1,7 @@
+The ray simulator. The code is in [`simulator.js`](blob/master/simulator/js/simulator.js)
+
+# Object structures
+
 ## Ray
 
 Describing an (optical) ray in the simulator. It is a [`graphs.ray`](Graphs#graphsrayp1-p2) with some additional optical parameters.
