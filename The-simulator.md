@@ -28,3 +28,9 @@ Describing an (optical) ray in the simulator. It is a [`graphs.ray`](Graphs#grap
 **Description**
 
 Add a ray for simulation. Called by [`objTypes[id].shoot`](The-structure-of-a-tool-(obj)#shootobj) of light sources and [`objTypes[id].shot`](The-structure-of-a-tool-(obj)#shotobj-ray-rayindex-rp) of passive optical elements that generate more rays when being shot by a ray. 
+
+## `getRayDensity()`
+
+**Description**
+
+Get the ray density set by the user depending on the modes (by default, the image-related modes have a higher density than ray-related modes, since image detection only works at high density). The value is in linear scale. There is no specific physical interpretation of this number used in this app, and the relationship between linear densities and angular densities is chosen arbitrarily.
