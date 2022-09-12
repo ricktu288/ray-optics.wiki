@@ -144,37 +144,26 @@ A boolean indicating whether some interaction can happen
   4. `ctrl` (boolean): Whether the user is holding the Ctrl key.
   5. `Shift` (boolean): Whether the user is holding the Shift key.
 
+**Description**
 
-```javascript
-dragging: function(obj, mouse, draggingPart, ctrl, shift) {
-  // Called when the user is really dragging obj. Modify obj here according to the draggingPart you set in clicked and the coordinate of the mouse and whether the user is holding ctrl or shift. No return value is needed. Some examples are:
-  if (draggingPart.part == part_id_for_some_control_point) {
-    obj.some_control_point = mouse;
-  }
-  if (draggingPart.part == 0) {
-    var mouse_snapped = some_snapping_of_mouse_if_needed; // You can see objTypes['lineobj'] in index.js as an example. If you do not need snapping support, just set it to mouse.
-    var mouseDiffX = draggingPart.mouse1.x - mouse_snapped.x;
-    var mouseDiffY = draggingPart.mouse1.y - mouse_snapped.y;
-
-    // Move obj by (mouseDiffX, mouseDiffY) here.
-
-    draggingPart.mouse1 = mouse_snapped;
-  }
-},
-```
+Called when the user is really dragging `obj`. Modify `obj` here according to the `draggingPart` set in `clicked`, the coordinate of the mouse, and whether the user is holding ctrl or shift. `draggingPart` can also be modified here.
 
 # Draw the object
 
-```javascript
-draw: function(obj, canvas, aboveLight) {
-  // Called when the obj is to be drawn on canvas. It is called once before rendering the light with aboveLight == false and once after with aboveLight == true. No return value is needed.
-  // You should directly use the global variable ctx here, rather than from the canvas parameter.
-  ctx.some_color_style = getMouseStyle(obj, some_color); // Use this when the color is to be replaced by a highlighted color if the mouse is above the object.
-  ctx.some_drawing_commands
-  // Note that when the scene is being exported to SVG, the ctx is temporarily replaced by that provided by canvas2svg, which does not support certain commands and some behaviors are different from the real ctx. Use ctx.constructor == C2S to detect and do some workaround if needed.
-  // In case that some temporary data is needed to be stored in obj, you can use the prefix "tmp_" to avoid being exported as JSON.
-}
-```
+## `draw(obj, canvas, aboveLight)`
+
+**Arguments**
+
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  2. `canvas` (HTML element): _Depricated. Use `ctx` from the global scope instead._
+  3. `aboveLight` (boolean): Indicating whether the rays has been rendered on the canvas.
+
+**Description**
+
+Called once before the simulator renders the light with `aboveLight == false` and once after with `aboveLight == true`. Draw the object on the canvas. The `ctx` in the global scope should be used. `getMouseStyle(obj, regular_color)` is used to get highlighted color automatically, and `obj == mouseObj` is used to test whether the hidden control points should be drawn.
+
+Note that when the scene is being exported to SVG, `ctx` is temporarily replaced by that provided by `canvas2svg.js`, which does not support certain commands and some behaviors are different from the real `ctx`. `ctx.constructor == C2S` is used to detect and do some workaround if needed.
+
 
 # Interactions with the simulator
 
