@@ -27,7 +27,7 @@ Describing an (optical) ray in the simulator. It is a [`graphs.ray`](Graphs#grap
 
 **Description**
 
-Add a ray for simulation. Called by [`objTypes[id].shoot`](The-structure-of-a-tool-(obj)#shootobj) of light sources and [`objTypes[id].shot`](The-structure-of-a-tool-(obj)#shotobj-ray-rayindex-rp) of passive optical elements that generate more rays when being shot by a ray. 
+Add a ray for simulation. Called by [`objTypes[id].shoot`](The-structure-of-a-tool-(obj)#shootobj) of light sources and [`objTypes[id].shot`](The-structure-of-a-tool-(obj)#shotobj-ray-rayindex-rp-surfacemerging_objs) of passive optical elements that generate more rays when being shot by a ray. 
 
 ## `getRayDensity()`
 
