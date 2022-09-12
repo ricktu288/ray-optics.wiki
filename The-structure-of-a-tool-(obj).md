@@ -197,6 +197,10 @@ Called when ray is to be tested whether it intersects with obj. Find whether the
 
 If `obj` and  `ray` intersects, return a [`graphs.point`](Graphs#graphspointx-y) of the nearset intersection (the point at which `ray` will first shoot on assuming that there are no anything other than `obj` in the scene). Otherwise, return nothing.
 
+## `supportSurfaceMerging`
+
+A boolean property indicating whether the surfaces of this type of object can be merged with other objects with `supportSurfaceMerging == true`. Currently, only the refractor-typed objects has this set to `true`.
+
 ## `shot(obj, ray, rayIndex, rp, surfaceMerging_objs)`
 
 **Arguments**
@@ -223,6 +227,8 @@ Sometimes keeping tracks of all the rays may result in infinite loop (such as in
 totalTruncation += neglected_intensity_of_s_polarization + neglected_intensity_of_p_polarization;
 ```
 If the incoming rays are in a "continuous" bunch and that the intensity of the outgoing rays becomes too small, such that the color rendering will be inaccurate, the rays may be re-grouped according to `!ray.gap && rayIndex % n == 0`.
+
+If two or more objects with `supportSurfaceMerging == true` has overlapping surfaces (often acheived by using the grid), and if a ray shot on those surfaces together, the interaction will only be calculated once with the surfaces combined. Note that treating them as two very close surfaces does not work. This is an essential discontinuity of ray optics. (In reality, this discontinuity is smoothed out at the scale of the wavelength, but this is not the purpose of this simulation.)
 
 ```javascript
 
