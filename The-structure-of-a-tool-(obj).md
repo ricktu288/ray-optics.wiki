@@ -197,7 +197,7 @@ Called when ray is to be tested whether it intersects with obj. Find whether the
 
 If `obj` and  `ray` intersects, return a [`graphs.point`](Graphs#graphspointx-y) of the nearset intersection (the point at which `ray` will first shoot on assuming that there are no anything other than `obj` in the scene). Otherwise, return nothing.
 
-## `shot(obj, ray, rayIndex, rp)`
+## `shot(obj, ray, rayIndex, rp, surfaceMerging_objs)`
 
 **Arguments**
 
@@ -205,6 +205,7 @@ If `obj` and  `ray` intersects, return a [`graphs.point`](Graphs#graphspointx-y)
   2. `ray` ([ray](The-simulator#ray)): The ray shot on `obj`
   3. `rayIndex` (integer): The index of the ray in the array of all rays currently in the scene in the simulator.
   4. `rp` ([`graphs.point`](Graphs#graphspointx-y)): The point of `obj` at which `ray` is shot on (which has been calculated in `rayIntersection`).
+  5. `surfaceMerging_objs` (array of object instances, not necessarily of the same type): The objects with at least one surfaces to be merged with the surface of `obj` where `rp` is on. This argument is set only if `supportSurfaceMerging == true`.
 
 **Description**
 
