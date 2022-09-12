@@ -1,7 +1,33 @@
+[`graphs.js`](blob/master/simulator/js/graphs.js) defines some geometric figures and some geometric functions, and [`canvasPainter.js`](blob/master/simulator/js/canvasPainter.js) provides a method to draw such figures on the view.
+
 ## `graphs.point(x, y)`
 Describing a point in the view.
 
 **Properties**
 
-- `x` (number): The x-coordinate of the point
-- `y` (number): The y-coordinate of the point
+- `x` (number): The x-coordinate of the point.
+- `y` (number): The y-coordinate of the point.
+
+## `graphs.line(p1, p2)`
+Describing a straight line in the view, defined by two points on the line.
+
+**Properties**
+
+- `p1` ([`graphs.point`](Graphs#graphspointx-y)): The first defining point.
+- `p2` ([`graphs.point`](Graphs#graphspointx-y)): The second defining point.
+
+## `graphs.ray(p1, p2)`
+Describing a (geometrical) ray in the view, defined by its endpoint and another point on the ray.
+
+**Properties**
+
+- `p1` ([`graphs.point`](Graphs#graphspointx-y)): The endpoint of the ray.
+- `p2` ([`graphs.point`](Graphs#graphspointx-y)): The second defining point of the ray.
+
+## `graphs.segment(p1, p2)`
+Describing a line segment in the view.
+
+**Properties**
+
+- `p1` ([`graphs.point`](Graphs#graphspointx-y)): The first endpoint of the segment.
+- `p2` ([`graphs.point`](Graphs#graphspointx-y)): The second endpoint of the ray.
