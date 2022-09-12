@@ -1,3 +1,5 @@
+The scene editor. The code is in [`editor.js`](blob/master/simulator/js/editor.js)
+
 ## Mouse part (dragging part)
 
 Describing a part of an object that the mouse interacts with. For the interaction of direct dragging and entering the x-y coordinates, this JavaScript object is stored in `draggingPart` in the global scope. When a control point is bound to a handle, the corresponding mouse part is stored in `objs[...].controlPoints[...].mousePart`. Due to this, the object is required to be able to convert to/from JSON without losing information.
