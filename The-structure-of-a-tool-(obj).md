@@ -10,7 +10,7 @@ The "instance" object created by the tool, which contains coordinates and other 
 
 **Arguments**
 
-  1. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): The position of the mouse.
+  1. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): The position of the mouse, snapped to grid if "snap to grid" is on.
 
 **Description**
 
@@ -54,7 +54,7 @@ In the construction stage, all mouse events from the editor are passed to here, 
 **Arguments**
 
   1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
-  2. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): The position of the mouse.
+  2. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): The position of the mouse, snapped to grid if "snap to grid" is on.
   3. `ctrl` (boolean): Whether the user is holding the Ctrl key.
   3. `Shift` (boolean): Whether the user is holding the Shift key.
 
@@ -125,7 +125,7 @@ Called when the user use arrow keys to move the object. Move the position of `ob
 
 **Description**
 
-Called when need to check whether the mouse can interact with `obj`, and if so, which part of it the user would be dragging if the user really clicked it. Note that this method may be called even if no click is actually performed.
+Called when the editor needs to check whether the mouse can interact with `obj`, and if so, which part of it the user would be dragging if the user really clicked it. Despite the name, this method may be called even if no click is actually performed (due to the highlighing feature not in the original version).
 `mouseOnPoint(mouse_nogrid, some_point)` and `mouseOnSegment(mouse_nogrid, some_segment)` can be used to test if the mouse is on the point or the segment.
 
 In case that the mouse can interact with some part of `obj`, `draggingPart` should be set by this function to tell the editor about the information of the part. See [mouse part](The-editor#mouse-part-dragging-part) for the properties to be set.
@@ -134,28 +134,18 @@ In case that the mouse can interact with some part of `obj`, `draggingPart` shou
 
 A boolean indicating whether some interaction can happen
 
+## `dragging(obj, mouse, draggingPart, ctrl, shift)`
+
+**Arguments**
+
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  2. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): the position of the mouse, snapped to grid if "snap to grid" is on.
+  3. `draggingPart` ([mouse part](The-editor#mouse-part-dragging-part)): The mouse part, the data previously set in `clicked` will be passed to here and can be modified here.
+  4. `ctrl` (boolean): Whether the user is holding the Ctrl key.
+  5. `Shift` (boolean): Whether the user is holding the Shift key.
+
 
 ```javascript
-clicked: function(obj, mouse_nogrid, mouse, draggingPart) {
-  // Called when need to check whether the mouse is on the object, and if so, which part of it the user would be dragging if the user really clicked it. Note that this method may be called even if no click is actually performed.
-  // mouse_nogrid is the real position of the mouse, mouse is the nearest snapping point if "snap to grid" is on.
-  // To test if the mouse is on some control point:
-  if (mouseOnPoint(mouse_nogrid, obj.some_control_point)) {
-    draggingPart.part = part_id; // a number to indicate the control point.
-    draggingPart.targetPoint = graphs.point(obj.some_control_point.x, obj.some_control_point.y);
-    return true;
-  }
-  // Use mouseOnSegment(mouse_nogrid, some_segment) to test if the mouse is on the segment from some_segment.p1 to some_segment.p2, and use the following:
-  if (mouse_on_some_non_point_part) {
-      draggingPart.part = part_id; // a number to indicate the part the user would be dragging. In particular, if the user would be dragging the entire object, part_id should be 0.
-      draggingPart.mouse0 = mouse;
-      draggingPart.mouse1 = mouse;
-      draggingPart.snapData = {};
-      return true;
-  }
-  // If the mouse is not on the object:
-  return false;
-},
 dragging: function(obj, mouse, draggingPart, ctrl, shift) {
   // Called when the user is really dragging obj. Modify obj here according to the draggingPart you set in clicked and the coordinate of the mouse and whether the user is holding ctrl or shift. No return value is needed. Some examples are:
   if (draggingPart.part == part_id_for_some_control_point) {
