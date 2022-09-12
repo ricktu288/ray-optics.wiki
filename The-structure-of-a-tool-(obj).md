@@ -162,7 +162,7 @@ Called when the user is really dragging `obj`. Modify `obj` here according to th
 
 Called once before the simulator renders the light with `aboveLight == false` and once after with `aboveLight == true`. Draw the object on the canvas. The `ctx` in the global scope should be used. `getMouseStyle(obj, regular_color)` is used to get highlighted color automatically, and `obj == mouseObj` is used to test whether the hidden control points should be drawn.
 
-Note that when the scene is being exported to SVG, `ctx` is temporarily replaced by that provided by `canvas2svg.js`, which does not support certain commands and some behaviors are different from the real `ctx`. `ctx.constructor == C2S` is used to detect and do some workaround if needed.
+When the scene is being exported to SVG, `ctx` is temporarily replaced by that provided by `canvas2svg.js`, which does not support certain commands and some behaviors are different from the real `ctx`. `ctx.constructor == C2S` is used to detect and do some workaround if needed.
 
 
 # Interactions with the simulator
