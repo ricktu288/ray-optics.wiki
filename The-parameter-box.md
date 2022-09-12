@@ -1,5 +1,7 @@
 These functions are in [`parameterBox.js`](../blob/master/simulator/js/parameterBox.js) and is called by [`objTypes[id].p_box`](The-structure-of-a-tool-(obj)#p_boxobj-elem) to create controls in the parameter box.
 
+# Functions
+
 ## `createNumberAttr(label, min, max, step, value, func, elem)`
 
 **Arguments**
