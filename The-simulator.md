@@ -1,4 +1,4 @@
-The ray simulator. The code is in [`simulator.js`](blob/master/simulator/js/simulator.js)
+The ray simulator. The code is in [`simulator.js`](../blob/master/simulator/js/simulator.js)
 
 # Object structures
 
@@ -16,3 +16,7 @@ Describing an (optical) ray in the simulator. It is a [`graphs.ray`](Graphs#grap
 - `gap` (boolean): Whether the ray is the first ray in a bunch of "continuous" rays. This is for the detection of images to work correctly. The intersection of two rays is considered as a candidate of an image only if the second ray has `gap == false`.
 - `isNew` (boolean): Whether the ray is just emitted by a source. This is to avoid drawing trivial initial extensions in the "Extended rays" mode.
 - `exist` (boolean): Whether the ray has not been absorbed (when interact with some object).
+
+# Functions
+
+## `addRay(ray)`
