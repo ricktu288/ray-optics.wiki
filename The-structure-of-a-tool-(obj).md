@@ -29,11 +29,11 @@ If the tool has some parameters to be adjusted by the user, the following method
 **Arguments**
 
   1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance
-  2. `elem`: The HTML element of the parameter box.
+  2. `elem` (HTML element): The parameter box.
 
 **Description**
 
-Called when the user selects `obj` (it is selected automatically when the user creates it, so the construction may or may not be completed at this stage), to create the controls in the parameter box.
+Called when the user selects `obj` (it is selected automatically when the user creates it, so the construction may not be completed at this stage). Create the controls in the parameter box `elem`.
 
 Here `createNumberAttr`, `createStringAttr` and `createBooleanAttr` can be called to create the control, or directly append child to `elem`.
 The events of the control is bound to some callback functions here, but is wrapped as
@@ -112,15 +112,18 @@ Called when the user ends the binding stage for `obj` by clicking the empty spac
 
 **Description**
 
-Move the position of `obj` by (`diffX`, `diffY`).
+Called when the user use arrow keys to move the object. Move the position of `obj` by (`diffX`, `diffY`).
+
+## `clicked(obj, mouse_nogrid, mouse, draggingPart)`
+
+**Arguments**
+
+  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  2. `mouse_nogrid` ([`graphs.point`](Graphs#graphspointx-y)): the real position of the mouse (without snapping to grid).
+  3. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): the position of the mouse, snapped to grid if "snap to grid" is on.
+  4. `draggingPart` ([mouse part](The-editor#mouse-part-dragging-part)): The mouse part to be set by this function in case that the mouse can interact with that part of `obj`.
 
 ```javascript
-move: function(obj, diffX, diffY) {
-  // Move the position of obj by (diffX, diffY). An example of moving a point is
-  obj.some_control_point.x += diffX;
-  obj.some_control_point.y += diffY;
-
-},
 clicked: function(obj, mouse_nogrid, mouse, draggingPart) {
   // Called when need to check whether the mouse is on the object, and if so, which part of it the user would be dragging if the user really clicked it. Note that this method may be called even if no click is actually performed.
   // mouse_nogrid is the real position of the mouse, mouse is the nearest snapping point if "snap to grid" is on.
