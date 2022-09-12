@@ -167,6 +167,10 @@ When the scene is being exported to SVG, `ctx` is temporarily replaced by that p
 
 # Interactions with the simulator
 
+## `shoot(obj)`
+
+## `shot(obj, ray, rayIndex, rp)`
+
 ```javascript
 // If your object is a light source, include the following method:
 shoot: function(obj) {
