@@ -249,5 +249,5 @@ Called by `shot` of another object with `supportSurfaceMerging == true` and is m
 
 **Return**
 
-Return `1` if from inside to outside, `-1` if from outside to inside, `0` if equivalent to not shot on the obj (this is the case if two surfaces from `obj` itself overlaps at the shot point), `2` for complicated situation (such as the ray is parallel to the surface or shot as a cusp point).
+Return `1` if from inside to outside, `-1` if from outside to inside, `0` if equivalent to not shot on the obj (this is the case if two surfaces from `obj` itself overlap at the shot point), `2` for problematic situation (such as the ray is parallel to the surface or shot as a cusp point).
 
