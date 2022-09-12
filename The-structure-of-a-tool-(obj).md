@@ -155,7 +155,7 @@ Called when the user is really dragging `obj`. Modify `obj` here according to th
 **Arguments**
 
   1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
-  2. `canvas` (HTML element): _Depricated. Use `ctx` from the global scope instead._
+  2. `canvas` (HTML element): The canvas to be drawn on. However, the `ctx` from the global scope is used instead for the zooming feature to work properly.
   3. `aboveLight` (boolean): Indicating whether the rays has been rendered on the canvas.
 
 **Description**
