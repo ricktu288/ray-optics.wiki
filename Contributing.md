@@ -22,3 +22,12 @@ At this stage, you can test the new tool by executing <code>AddingObjType = '<va
 # Contributing a locale
 
 # Contributing an example
+
+# Improvement on existing code
+
+If some existing components are modified, make sure that:
+
+1. If a file is saved before the modification, it should be readable after the modification, with the logic unmodified.
+2. After opening such a file, the default appearance (when non of the objects are selected and the mouse is not over any object) within the canvas should be essentially the same as the original version (with the exception that the original behavior contains a bug which is fixed by the modification.)
+
+
