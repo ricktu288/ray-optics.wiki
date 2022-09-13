@@ -28,6 +28,6 @@ At this stage, you can test the new tool by executing <code>AddingObjType = '<va
 If some existing components are modified, make sure that:
 
 1. If a file is saved before the modification, it should be readable after the modification, with the logic unmodified.
-2. After opening such a file, the default appearance (when non of the objects are selected and the mouse is not over any object) within the canvas should be essentially the same as the original version (with the exception that the original behavior contains a bug which is fixed by the modification.)
-
+2. After opening such a file, the appearance within the canvas when none of the objects are selected and the mouse is not over any object should be essentially the same as the original version (with the exception that the original behavior contains a bug which is fixed by the modification.)
+3. If the default appearance of a tool (the appearance of an object newly created with the tool, without selection or mouse hovering) is modified, there should be a way to recover the original appearance (such as an option in the parameter box).
 
