@@ -8,7 +8,7 @@ Pull requests are welcome. Possible contribution includes but not limited to the
 
 At this stage, you can test the new tool by executing <code>AddingObjType = '<var>TOOL_ID</var>'</code> with the developer tool to choose the tool without being on the toolbar.
 
-**Putting the new tools into the toolbar** (not required for the PR, since we may modify the layout anyway.)
+**Putting the new tools into the toolbar** (not required for the PR)
 
 3. You can just search for an existing tool id such as `protractor` or `beamsplitter` in `simulator/js/ToolBarViewModel.js`, `simulator/index.html`, `simulator/index.js` and add the corresponding lines.
 
