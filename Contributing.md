@@ -6,15 +6,11 @@ Pull requests are welcome. Possible contribution includes but not limited to the
 
 2. Add a script tag in [`simulator/index.html`](../blob/master/simulator/index.html) for the new tool.
 
-At this stage, you can test the new tool by executing <code>AddingObjType = '<var>TOOL_ID</var>'</code> with the developer tool to choose the tool without being on the toolbar.
+After the steps above, The new tool can be tested by executing <code>AddingObjType = '<var>TOOL_ID</var>'</code> with the developer tool to choose the tool without being on the toolbar. The steps below are encouraged but not required for a pull request.
 
-**Putting the new tools into the toolbar** (not required for the PR)
+3. Add the corresponding lines in `simulator/js/ToolBarViewModel.js`, `simulator/index.html`, `simulator/index.js` and add the corresponding lines.
 
-3. You can just search for an existing tool id such as `protractor` or `beamsplitter` in `simulator/js/ToolBarViewModel.js`, `simulator/index.html`, `simulator/index.js` and add the corresponding lines.
-
-**Add locales and images** (not required for the PR)
-
-4. Add the corresponding strings to `simulator/locales/en.js`
+4. Add the locale strings for the tool to at least one locale scripts in `simulator/locales/`
 
 5. Add an exported SVG image (use the "export" button) of your tools in <code>img/<var>TOOL_ID</var>.svg</code>. You may first open an existing image as background so that the exported SVG will be cropped automatically.
 
