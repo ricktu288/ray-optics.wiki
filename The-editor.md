@@ -13,7 +13,7 @@ Describing a part of an object that the mouse interacts with. For the interactio
 - `targetPoint_` ([`graphs.point`](Graphs#graphspointx-y)): If this property is set instead of setting `targetPoint`, then the point will not be used for the coordinate box or handle, but is still recognized by the editor when deciding which part of which object the user want to interact with.
 - `snapData` ([snapping data](The-editor#snapping-data)): If the corresponding [`objTypes[id]`](The-structure-of-a-tool-(obj)) calls the `snapToDirection` function, then this is used to store the temporary data for snapping during the mouse interaction.
 - `hasDuplicated` (boolean): Indicate whether the object is cloned (if the user holds Ctrl) during the dragging. Only effective if `part == 0`. This is only set by the editor.
-- `originalObj` ([object instance](The-structure-of-a-tool-(obj))): The status of the object before the interacting starts.
+- `originalObj` ([tool instance](The-structure-of-a-tool-(obj))): The status of the object before the interacting starts.
 - `byHandle` (boolean): Indicate whether the interaction is initiated because the user is dragging a handle that binds to the part, rather than directly interact with the part. This is only set by [`objTypes['handle']`](../blob/master/simulator/js/objs/handle.js).
 
 There can also be other properties set by the [`objTypes[id]`](The-structure-of-a-tool-(obj)) for storing temporary data, but they are not recognized by the editor.
