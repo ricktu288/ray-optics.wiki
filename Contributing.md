@@ -1,4 +1,4 @@
-Pull requests are welcome. Possible contribution includes:
+Pull requests are welcome. Possible contribution includes but not limited to the following.
 
 # Contributing a tool
 
