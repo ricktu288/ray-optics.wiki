@@ -1,5 +1,5 @@
 Pull requests are welcome. Possible contribution includes but not limited to the following.
-<code><var>PLACEHOLDER_NAME</var></code>
+
 # Contributing a tool
 
 1. Add a script <code><var>TOOL_ID</var>.js</code> in [`simulator/js/objs`](../tree/master/simulator/js/objs) and write the code there. See the README there for a correspondence between the id with the name of the existing tool on the toolbar. See [the structure of a tool](The-structure-of-a-tool-(obj)) for documentation.
