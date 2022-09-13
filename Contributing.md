@@ -19,7 +19,7 @@ After the steps above, The new tool can be tested by executing <code>AddingObjTy
 
 # Contributing an example
 
-# Restrictions
+# Improving existing code
 
 If some existing tools/components are modified, make sure that:
 
