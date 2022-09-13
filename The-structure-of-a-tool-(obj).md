@@ -2,7 +2,7 @@ A tool is described by a JavaScript object stored in <code>objTypes['<var>TOOL_I
 
 Not all of the methods are implemented in a single type of object (e.g. [`mirror`](../blob/master/simulator/js/objs/mirror.js) does not emit rays, so no `shoot` method), and some methods are "inherited" from another object type or from a "prototype" object type (e.g. the mouse interaction of [`mirror`](../blob/master/simulator/js/objs/mirror.js) is exactly the same as a [`beamsplitter`](../tree/master/simulator/js/objs/beamsplitter.js), so are both from the [`lineobj`](../blob/master/simulator/js/objs/lineobj.js) prototype.)
 
-An "instance" object created by the tool, which contains coordinates and other data, will be stored (by the editor) in the array `objs` in the global scope, containing all of the objects currently in the scene. The instance object is converted to/from JSON during save/open/restore/undo/redo/cloning, so should be a pure object without class instance, methods, and multiple references. If some temporary data is to be stored in the object instance, the prefix `tmp_` in the property name is used so that they will not be exported as JSON.
+An "instance" object created by the tool (called "tool instance" below), which contains coordinates and other data, will be stored (by the editor) in the array `objs` in the global scope, containing all of the objects currently in the scene. The instance object is converted to/from JSON during save/open/restore/undo/redo/cloning, so should be a pure object without class instance, methods, and multiple references. If some temporary data is to be stored in the tool instance, the prefix `tmp_` in the property name is used so that they will not be exported as JSON.
 
 # Initialization
 
@@ -28,7 +28,7 @@ If the tool has some parameters to be adjusted by the user, the following method
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object
   2. `elem` (HTML element): The parameter box.
 
 **Description**
@@ -56,7 +56,7 @@ In the construction stage, all mouse events from the editor are passed to here, 
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
   2. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): The position of the mouse, snapped to grid if "snap to grid" is on.
   3. `ctrl` (boolean): Whether the user is holding the Ctrl key.
   3. `Shift` (boolean): Whether the user is holding the Shift key.
@@ -85,7 +85,7 @@ These methods are currently only implemented by the [`handle`](../tree/master/si
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
   2. `controlPoint` ([control point](The-editor#control-point)): The control point to be bound.
 
 **Description**
@@ -96,7 +96,7 @@ Called when the user binds a control point from another object (may not be of th
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
   2. `point` ([`graphs.point`](Graphs#graphspointx-y)): The point where the user clicks.
 
 **Description**
@@ -109,7 +109,7 @@ Called when the user ends the binding stage for `obj` by clicking the empty spac
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
   2. `diffX` (number): The shift in x-coordinate
   3. `diffY` (number): The shift in y-coordinate
 
@@ -121,7 +121,7 @@ Called when the user use arrow keys to move the object. Move the position of `ob
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
   2. `mouse_nogrid` ([`graphs.point`](Graphs#graphspointx-y)): the real position of the mouse (without snapping to grid).
   3. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): the position of the mouse, snapped to grid if "snap to grid" is on.
   4. `draggingPart` ([mouse part](The-editor#mouse-part-dragging-part)): The mouse part, originally and empty object, to be set by this function in case that the mouse can interact with that part of `obj`.
@@ -141,7 +141,7 @@ A boolean indicating whether some interaction can happen
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
   2. `mouse` ([`graphs.point`](Graphs#graphspointx-y)): the position of the mouse, snapped to grid if "snap to grid" is on.
   3. `draggingPart` ([mouse part](The-editor#mouse-part-dragging-part)): The mouse part, the data previously set in `clicked` will be passed to here and can be modified here.
   4. `ctrl` (boolean): Whether the user is holding the Ctrl key.
@@ -157,7 +157,7 @@ Called when the user is really dragging `obj`. Modify `obj` here according to th
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
   2. `canvas` (HTML element): The canvas to be drawn on. However, the `ctx` from the global scope is used instead for the zooming feature to work properly.
   3. `aboveLight` (boolean): Indicating whether the rays has been rendered on the canvas.
 
@@ -176,7 +176,7 @@ If the object is an optical element, some of the followings are implemented.
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
 
 **Description**
 
@@ -188,7 +188,7 @@ The ray density is accessed with [`getRayDensity`](The-simulator#getraydensity),
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
   2. `ray` ([ray](The-simulator#ray)): The ray to be tested.
 
 **Description**
@@ -207,11 +207,11 @@ A boolean property indicating whether the surfaces of this type of object can be
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
   2. `ray` ([ray](The-simulator#ray)): The ray shot on `obj`
   3. `rayIndex` (integer): The index of the ray in the array of all rays currently in the scene in the simulator.
   4. `rp` ([`graphs.point`](Graphs#graphspointx-y)): The point of `obj` at which `ray` is shot on (which has been calculated in `rayIntersection`).
-  5. `surfaceMerging_objs` (array of object instances, not necessarily of the same type): The objects with at least one surfaces to be merged with the surface of `obj` where `rp` is on. This argument is set only if `supportSurfaceMerging == true`.
+  5. `surfaceMerging_objs` (array of tool instances, not necessarily of the same type): The objects with at least one surfaces to be merged with the surface of `obj` where `rp` is on. This argument is set only if `supportSurfaceMerging == true`.
 
 **Description**
 
@@ -240,7 +240,7 @@ If the object has `supportSurfaceMerging == true` (currently only for refractors
 
 **Arguments**
 
-  1. `obj` ([object instance](The-structure-of-a-tool-(obj))): The object instance.
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
   2. `ray` ([ray](The-simulator#ray)): The ray shot on `obj`.
 
 **Description**
