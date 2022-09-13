@@ -1,12 +1,12 @@
 Pull requests are welcome. Possible contribution includes but not limited to the following.
-
+<code><var>PLACEHOLDER_NAME</var></code>
 # Contributing a tool
 
-1. Add a script in [`simulator/js/objs`](../tree/master/simulator/js/objs) and write the code there. See the README there for a correspondence between the id with the name of the existing tool on the toolbar. See [the structure of a tool](The-structure-of-a-tool-(obj)) for documentation.
+1. Add a script <code><var>TOOL_ID</var>.js</code> in [`simulator/js/objs`](../tree/master/simulator/js/objs) and write the code there. See the README there for a correspondence between the id with the name of the existing tool on the toolbar. See [the structure of a tool](The-structure-of-a-tool-(obj)) for documentation.
 
 2. Add a script tag in [simulator/index.html](../blob/master/simulator/index.html) for the new tool.
 
-At this stage, you can test the new tool by executing `AddingObjType = 'id_of_your_tool'` to choose the tool without adding the tool to the toolbar.
+At this stage, you can test the new tool by executing <code>AddingObjType = '<var>TOOL_ID</var>'</code> to choose the tool without adding the tool to the toolbar.
 
 **Putting the new tools into the toolbar** (not required for the PR, since we may modify the layout anyway.)
 
@@ -16,7 +16,7 @@ At this stage, you can test the new tool by executing `AddingObjType = 'id_of_yo
 
 4. Add the corresponding strings to `simulator/locales/en.js`
 
-5. Add an exported SVG image (use the "export" button) of your tools in `img/id_of_your_tool.svg`. You may first open an existing image as background so that the exported SVG will be cropped automatically.
+5. Add an exported SVG image (use the "export" button) of your tools in <code>img/<var>TOOL_ID</var>.svg</code>. You may first open an existing image as background so that the exported SVG will be cropped automatically.
 
 
 # Contributing a locale
