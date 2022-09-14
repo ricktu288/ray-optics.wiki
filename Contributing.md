@@ -10,7 +10,7 @@ After the steps above, The new tool can be tested by executing <code>AddingObjTy
 
 3. Add the corresponding lines in `simulator/js/ToolBarViewModel.js`, `simulator/index.html`, `simulator/index.js` and add the corresponding lines.
 
-4. Add the locale strings for the tool to at least one locale scripts in `simulator/locales/`
+4. Add the locale strings for the tool to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/`
 
 5. Add an exported SVG image (use the "export" button) of your tools in <code>img/<var>TOOL_ID</var>.svg</code>. You may first open an existing image as background so that the exported SVG will be cropped automatically.
 
