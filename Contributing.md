@@ -6,20 +6,21 @@ Pull requests are welcome. Possible contribution includes but not limited to the
 
 2. Add a script tag in [`simulator/index.html`](../blob/master/simulator/index.html) for the new tool.
 
+3. Add the locale strings for the tool to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/`:
+   - <code>toolname_<var>TOOL_ID</var></code>: the label on the parameter bar when the object is selected
+   - If the tool has some new parameters, add the strings for them.
+
 After the steps above, The new tool can be tested by executing <code>AddingObjType = '<var>TOOL_ID</var>'</code> with the developer tool to choose the tool without being on the toolbar. The steps below are encouraged but not required for a pull request.
 
-3. Add the corresponding lines in:
+4. Add the corresponding lines in:
    - `self.tools` of `simulator/js/ToolBarViewModel.js`
    - The constructor of `ToolBarItem` in `simulator/js/ToolBarGroup.js` (if the dropdown structure is modified)
    - `tools_normal`, `tools_withList` or `tools_inlist` in `simulator/index.js`
    - `toolbtn_clicked` in `simulator/index.js` (if inside a dropdown)
 
-4. Add the locale strings for the tool to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/`:
+3. Add more locale strings for the tool to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/`:
    - <code>tool_<var>TOOL_ID</var></code>: the title on the toolbar (or dropdown item)
-   - <code>toolname_<var>TOOL_ID</var></code>: the label on the parameter bar when the object is selected
    - <code>toolname_<var>TOOL_ID</var>_popover</code>: the text in the popover when the user hover the item on the toolbar
-
-    and may be other messages for the parameter box.
 
 5. Add an exported SVG image (use the "export" button) of your tools in <code>img/<var>TOOL_ID</var>.svg</code>. You may first open an existing image as background so that the exported SVG will be cropped automatically.
 
