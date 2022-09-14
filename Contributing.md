@@ -37,11 +37,13 @@ The steps below are not required for a pull request.
 
 # Contributing an example
 
-1. Add the example file in `samples/`.
+1. Add the example file in `samples/`, with the name being the name of the example. Currently the "text" tool does not support locales, so if your the example contains text, they should be in English.
 
 The steps below are not required for a pull request.
 
 2. Modify the number of samples in `sampleList` of `simulator/js/ToolBarViewModel.js`.
+
+3. Add the locale key <code>sample<var>N</var></sample> in to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/` with the name of the example.
 
 # Other contribution
 
