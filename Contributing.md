@@ -1,8 +1,6 @@
 Pull requests are welcome. Possible contribution includes but not limited to the following.
 
-# Steps for specific contribution
-
-## Contributing a tool
+# Contributing a tool
 
 1. Add a script <code><var>TOOL_ID</var>.js</code> in [`simulator/js/objs`](../tree/master/simulator/js/objs) and write the code there. See the README there for a correspondence between the id with the name of the existing tool on the toolbar. See [the structure of a tool](The-structure-of-a-tool-(obj)) for documentation.
 
@@ -27,13 +25,15 @@ After the steps above, The new tool can be tested by executing <code>AddingObjTy
 5. Add an exported SVG image (use the "export" button) of your tools in <code>img/<var>TOOL_ID</var>.svg</code>. You may first open an existing image as background so that the exported SVG will be cropped automatically.
 
 
-## Contributing a locale
+# Contributing a locale
 
-## Contributing an example
+# Contributing an example
 
-# Requirements on compatibility
+# Other contribution
 
-If some existing tools/components are modified, make sure that:
+Such as adding a new parameter to a tool, adding a new mode of viewing light, etc. If you modified some existing tools/components, make sure that the following requirements are satisfied.
+
+## Requirements on compatibility
 
 1. If a file is saved before the modification, it should be readable by the app after the modification, with the logic unmodified.
 2. After opening such a file, the appearance within the canvas when none of the objects are selected and the mouse is not over any object should be essentially the same as before the modification (except for quality improvement and bug fixing.)
