@@ -37,11 +37,11 @@ The steps below are not required for a pull request.
 
 # Contributing an example
 
-1. Add the sample file in `samples/`.
+1. Add the example file in `samples/`.
 
 The steps below are not required for a pull request.
 
-2. Modify the number of samples in `simulator/js/ToolBarViewModel.js`.
+2. Modify the number of samples in `sampleList` of `simulator/js/ToolBarViewModel.js`.
 
 # Other contribution
 
