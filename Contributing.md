@@ -29,7 +29,7 @@ After the steps above, The new tool can be tested by executing <code>AddingObjTy
 
 # Contributing an example
 
-# Compatibility requirements
+# Requirements on compatibility
 
 If some existing tools/components are modified, make sure that:
 
