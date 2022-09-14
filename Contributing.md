@@ -43,7 +43,9 @@ The steps below are not required for a pull request.
 
 2. Modify the number of samples in `sampleList` of `simulator/js/ToolBarViewModel.js`.
 
-3. Add the locale key <code>sample<var>N</var></code> in to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/` with the name of the example.
+3. Add the locale key <code>sample<var>N</var></code> into at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/` with the name of the example.
+
+4. Add the file name of the example to the `samples` array in `simulator/js/index.js`.
 
 # Other contribution
 
