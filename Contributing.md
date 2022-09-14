@@ -8,7 +8,11 @@ Pull requests are welcome. Possible contribution includes but not limited to the
 
 After the steps above, The new tool can be tested by executing <code>AddingObjType = '<var>TOOL_ID</var>'</code> with the developer tool to choose the tool without being on the toolbar. The steps below are encouraged but not required for a pull request.
 
-3. Add the corresponding lines in `simulator/js/ToolBarViewModel.js`, `simulator/index.html`, `simulator/index.js` and add the corresponding lines.
+3. Add the corresponding lines in:
+   - `self.tools` of `simulator/js/ToolBarViewModel.js`
+   - The constructor of `ToolBarItem` in `simulator/js/ToolBarGroup.js` (if the dropdown structure is modified)
+   - `tools_normal`, `tools_withList` or `tools_inlist` in `simulator/index.js`
+   - `toolbtn_clicked` in `simulator/index.js` (if inside a dropdown)
 
 4. Add the locale strings for the tool to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/`
 
