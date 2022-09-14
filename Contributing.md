@@ -14,7 +14,11 @@ After the steps above, The new tool can be tested by executing <code>AddingObjTy
    - `tools_normal`, `tools_withList` or `tools_inlist` in `simulator/index.js`
    - `toolbtn_clicked` in `simulator/index.js` (if inside a dropdown)
 
-4. Add the locale strings for the tool to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/`
+4. Add the locale strings for the tool to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/`.
+   - <code>tool_<var>TOOL_ID</var></code>: the title on the toolbar (or dropdown item)
+   - <code>toolname_<var>TOOL_ID</var></code>: the label on the parameter bar when the object is selected
+   - <code>toolname_<var>TOOL_ID</var>_popover</code>: the text in the popover when the user hover the item on the toolbar
+  and may be other messages for the parameter box.
 
 5. Add an exported SVG image (use the "export" button) of your tools in <code>img/<var>TOOL_ID</var>.svg</code>. You may first open an existing image as background so that the exported SVG will be cropped automatically.
 
