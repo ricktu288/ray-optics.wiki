@@ -2,7 +2,7 @@ Pull requests are welcome. Possible contribution includes but not limited to the
 
 # Contributing a tool
 
-1. Add a script <code><var>TOOL_ID</var>.js</code> in `simulator/js/objs` and write the code there. See the README there for a correspondence between the id with the name of the existing tool on the toolbar. See [the structure of a tool](The-structure-of-a-tool-(obj)) for documentation.
+1. Add a script <code><var>TOOL_ID</var>.js</code> in `simulator/js/objs` and write the code there. See the README there for a correspondence between the id with the name of the existing tool on the toolbar. See [the structure of a tool](https://github.com/ricktu288/ray-optics/wiki/The-structure-of-a-tool-(obj)) for documentation.
 
 2. Add a script tag in `simulator/index.html` for the new tool.
 
@@ -18,9 +18,9 @@ After the steps above, The new tool can be tested by executing <code>AddingObjTy
    - `tools_normal`, `tools_withList` or `tools_inlist` in `simulator/index.js`
    - `toolbtn_clicked` in `simulator/index.js` (if inside a dropdown)
 
-3. Add more locale strings for the tool to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/`:
+3. Add the locale strings for the tool to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/`:
    - <code>tool_<var>TOOL_ID</var></code>: the title on the toolbar (or dropdown item)
-   - <code>toolname_<var>TOOL_ID</var>_popover</code>: the text in the popover when the user hover the item on the toolbar
+   - <code>tool_<var>TOOL_ID</var>_popover</code>: the text in the popover when the user hover the item on the toolbar
 
 5. Add an exported SVG image (use the "export" button) of your tools in <code>img/<var>TOOL_ID</var>.svg</code>. You may first open an existing image as background so that the exported SVG will be cropped automatically.
 
