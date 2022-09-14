@@ -2,9 +2,9 @@ Pull requests are welcome. Possible contribution includes but not limited to the
 
 # Contributing a tool
 
-1. Add a script <code><var>TOOL_ID</var>.js</code> in [`simulator/js/objs`](../tree/master/simulator/js/objs) and write the code there. See the README there for a correspondence between the id with the name of the existing tool on the toolbar. See [the structure of a tool](The-structure-of-a-tool-(obj)) for documentation.
+1. Add a script <code><var>TOOL_ID</var>.js</code> in `simulator/js/objs` and write the code there. See the README there for a correspondence between the id with the name of the existing tool on the toolbar. See [the structure of a tool](The-structure-of-a-tool-(obj)) for documentation.
 
-2. Add a script tag in [`simulator/index.html`](../blob/master/simulator/index.html) for the new tool.
+2. Add a script tag in `simulator/index.html` for the new tool.
 
 3. Add the locale strings for the tool to at least one of `en`, `zh_TW` or `zh_CN` locale scripts in `simulator/locales/`:
    - <code>toolname_<var>TOOL_ID</var></code>: the label on the parameter bar when the object is selected
@@ -26,6 +26,14 @@ After the steps above, The new tool can be tested by executing <code>AddingObjTy
 
 
 # Contributing a locale
+
+1. Add a script <code><var>LOCALE_ID</var>.js</code> in `simulator/locales/` and translate the strings from an existing locale.
+2. Add a folder in the repo root with the name being the country/region code, and copy `index.html` (the homepage) inside that folder. Translate the text in that homepage. Replace all `img/` with `../img/` inside the new homepage.
+
+The steps below are encouraged but not required for a pull request.
+
+3. Add the corresponding lines in `init_i18n` of `simulator/js/locale.js` and the `<ul class="dropdown-menu"` in `simulator/index.html`
+4. Add/modify the language-related metadata and the language dropdowns of the homepages in all locales for the new locale.
 
 # Contributing an example
 
