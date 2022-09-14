@@ -28,7 +28,7 @@ After the steps above, The new tool can be tested by executing <code>AddingObjTy
 # Contributing a locale
 
 1. Add a script <code><var>LOCALE_ID</var>.js</code> in `simulator/locales/` and translate the strings from an existing locale.
-2. Add a folder in the repo root with the name being the country/region code, and copy `index.html` (the homepage) inside that folder. Translate the text in that homepage. Replace all `img/` with `../img/` inside the new homepage.
+2. Add a folder in the repo root with the name being the country/region code, and copy `index.html` (the homepage) inside that folder. Translate the text in the new homepage. Replace all `img/` with `../img/` in the new homepage.
 
 The steps below are not required for a pull request.
 
