@@ -10,7 +10,7 @@ Pull requests are welcome. Possible contribution includes but not limited to the
    - <code>toolname_<var>TOOL_ID</var></code>: the label on the parameter bar when the object is selected
    - If the tool has some new parameters, add the strings for them.
 
-After the steps above, The new tool can be tested by executing <code>AddingObjType = '<var>TOOL_ID</var>'</code> with the developer tool to choose the tool without being on the toolbar. The steps below are encouraged but not required for a pull request.
+After the steps above, The new tool can be tested by executing <code>AddingObjType = '<var>TOOL_ID</var>'</code> with the developer tool to choose the tool without being on the toolbar. The steps below are not required for a pull request.
 
 4. Add the corresponding lines in:
    - `self.tools` of `simulator/js/ToolBarViewModel.js`
@@ -30,12 +30,18 @@ After the steps above, The new tool can be tested by executing <code>AddingObjTy
 1. Add a script <code><var>LOCALE_ID</var>.js</code> in `simulator/locales/` and translate the strings from an existing locale.
 2. Add a folder in the repo root with the name being the country/region code, and copy `index.html` (the homepage) inside that folder. Translate the text in that homepage. Replace all `img/` with `../img/` inside the new homepage.
 
-The steps below are encouraged but not required for a pull request.
+The steps below are not required for a pull request.
 
 3. Add the corresponding lines in `init_i18n` of `simulator/js/locale.js` and the `<ul class="dropdown-menu"` in `simulator/index.html`
 4. Add/modify the language-related metadata and the language dropdowns of the homepages in all locales for the new locale.
 
 # Contributing an example
+
+1. Add the sample file in `samples/`.
+
+The steps below are not required for a pull request.
+
+2. Modify the number of samples in `simulator/js/ToolBarViewModel.js`.
 
 # Other contribution
 
