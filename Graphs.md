@@ -4,7 +4,7 @@ These were from an old, discontinued project (also by Yi-Ting Tu but not on GitH
 Ray Optics Simulation was originated in 2010 as an "example" of that project, using straightedge-and-compass to simulate the reflection of a single ray by a linear mirror.
 After Ray Optics Simulation became an independent project, these codes were continued used by it as a convenient toolbox, but rarely got updated as the original project gradually discontinued.
 
-As a result, the objects and functions are not tailored for this app, looks very incomplete, and like some remnants of that project. In particular, many geometrical calculations are directly implemented elsewhere in this app, and `canvasPainter` is only for of the rays and some images.
+As a result, the objects and functions are not tailored for this app, looks very incomplete, and like some remnants of that project. In particular, many geometrical calculations are directly implemented elsewhere in this app, and `canvasPainter` is only used for painting the rays and some images.
 
 There is no reason to keep the original project now, and it would be great to expand the code here for the need to this app, moving some other things here and making the entire app cleaner.
 
