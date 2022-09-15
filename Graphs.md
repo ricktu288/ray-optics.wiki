@@ -1,6 +1,6 @@
 [`graphs.js`](blob/master/simulator/js/graphs.js) defines some geometric figures and some geometric functions, and [`canvasPainter.js`](blob/master/simulator/js/canvasPainter.js) provides a method to draw such figures on the view.
 
-These were from an old, discontinued project (also by Yi-Ting Tu but not on GitHub), intended to be a straightedge-and-compass construction library for geometric education purpose.
+These were from an old, discontinued project (also by Yi-Ting Tu but not on GitHub), intended to be a straightedge-and-compass construction library for geometric learning and demonstration.
 Ray Optics Simulation was originated in 2010 as an "example" of that project, using straightedge-and-compass to simulate the reflection of a single ray by a linear mirror.
 After Ray Optics Simulation became an independent project, these codes were continued used by it as a convenient toolbox, but rarely got updated as the original project gradually discontinued.
 
