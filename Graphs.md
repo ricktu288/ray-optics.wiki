@@ -1,8 +1,10 @@
 [`graphs.js`](blob/master/simulator/js/graphs.js) defines some geometric figures and some geometric functions, and [`canvasPainter.js`](blob/master/simulator/js/canvasPainter.js) provides a method to draw such figures on the view.
 
-These were originally from a separate project (also by Yi-Ting Tu but not on GitHub), intended to be a straightedge-and-compass construction library for geometric education purpose, and were only used by Ray Optics Simulation as a convenient toolbox. As a result, the objects and functions are not tailored for this app, looks very incomplete, and like some remnants of that project. In particular, many geometrical calculations are directly implemented elsewhere in this app and most of the canvas-paintings are not done in `canvasPainter.js`.
+These were originally from a separate project (also by Yi-Ting Tu but not on GitHub, discontinued for a long time), intended to be a straightedge-and-compass construction library for geometric education purpose, and were only used by Ray Optics Simulation as a convenient toolbox.
+(Actually, Ray Optics Simulation was originated in 2010 as an example of that project, using straightedge-and-compass to simulate the reflection of a single ray.)
+As a result, the objects and functions are not tailored for this app, looks very incomplete, and like some remnants of that project. In particular, many geometrical calculations are directly implemented elsewhere in this app, and only the canvas-paintings of the rays and some images are done by `canvasPainter`.
 
-Since that original project has been discontinued for a long time, now it will be great to move other things currently in the simulator and tools code to here.
+It would be great to move other things currently in the simulator and tools code to here, making the code cleaner.
 
 # Object structures
 
