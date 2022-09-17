@@ -153,6 +153,20 @@ Called when the user is really dragging `obj`. Modify `obj` here according to th
 
 # Draw the object
 
+## `zIndex(obj)`
+
+**Arguments**
+
+  1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
+
+**Description**
+
+Called before the simulator starts to draw the scene. Decide the sequence of the objects for which `draw` is called. If not implemented, the behavior is the same as if it returns `0`.
+
+**Return**
+
+A number. The smaller the number is, the earlier `draw` is called.
+
 ## `draw(obj, canvas, aboveLight)`
 
 **Arguments**
