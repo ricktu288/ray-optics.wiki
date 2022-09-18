@@ -4,7 +4,7 @@ Authors:
 - [Yi-Ting Tu](https://github.com/ricktu288) (core simulator and editor)
 - [Wei-Fang Sun](https://github.com/j3soon) (web interface)
 
-Other contributors: 
+Other code contributors: 
 - [Paul Falstad](https://github.com/pfalstad)
 - [Scott Cheng](https://github.com/chengscott)
 - [GLmontanari](https://github.com/GLmontanari)
