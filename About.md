@@ -7,6 +7,6 @@ Authors:
 Other contributors: 
 - [Paul Falstad](https://github.com/pfalstad)
 - [Scott Cheng](https://github.com/chengscott)
-- [mapo-job](https://github.com/mapo-job)
+- [Martin Poitras](https://github.com/mapo-job)
 - [GLmontanari](https://github.com/GLmontanari)
 - [cyamahat](https://github.com/cyamahat)
