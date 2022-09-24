@@ -33,4 +33,8 @@ Add a ray for simulation. Called by [`objTypes[id].shoot`](The-structure-of-a-to
 
 **Description**
 
-Get the ray density set by the user depending on the modes (by default, the image-related modes have a higher density than ray-related modes, since image detection only works at high density). The value is in linear scale. There is no specific physical interpretation of this number used in this app, and the relationship between linear densities and angular densities is chosen arbitrarily.
+Get the ray density set by the user depending on the modes (by default, the image-related modes have a higher density than ray-related modes, since image detection only works at high density).
+
+**Return**
+
+The value (number) is in linear scale. There is no specific physical interpretation of this number used in this app, and the relationship between linear densities and angular densities is chosen arbitrarily.
