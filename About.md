@@ -1,5 +1,7 @@
 **Ray Optics Simulation**
 
+A free, open source web app for simulating reflection, refraction, and other geometric optical phenomena.
+
 Authors:
 - [Yi-Ting Tu](https://github.com/ricktu288) (core simulator and editor)
 - [Wei-Fang Sun](https://github.com/j3soon) (web interface)
