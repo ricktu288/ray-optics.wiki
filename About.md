@@ -4,6 +4,8 @@ A free, open source web app for simulating reflection, refraction, and other geo
 
 For contribution guideline, see [CONTRIBUTING.md](https://github.com/ricktu288/ray-optics/blob/master/CONTRIBUTING.md).
 
+To cite this repo, see [CITATION.cff](https://github.com/ricktu288/ray-optics/blob/master/CITATION.cff).
+
 **Authors**
 - Yi-Ting Tu, developer of the simulator and editor
 - Wei-Fang Sun, developer of the web interface
