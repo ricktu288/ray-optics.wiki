@@ -8,11 +8,13 @@ Arrow keys to move slowly,
 
 Double-click or right-click the dot can edit its coordinates directly.
 
-When creating line objects,
+When creating or dragging line-shaped objects,
 
 Hold Shift to lock angle,
 
 Hold Ctrl to make the first point be the center point.
+
+## Group, rotate, and scale objects (or control points)
 
 Hold Ctrl, click several points, then click empty space to group the points and create a handle.
 
