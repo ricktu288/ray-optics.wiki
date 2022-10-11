@@ -1,6 +1,11 @@
-**Ray Optics Simulation**
-
-A free, open-source web app for creating and simulating 2D geometric optical scenes. Our goal is to make it easy for students to build physical intuition by "playing around", for teachers to do dynamical demonstrations, and at the same time also include tools for more advanced usage.
+<div align="center">
+<h3>
+<img src="https://github.com/ricktu288/ray-optics/blob/master/icon128.png?raw=true" width=64 height=64><br>
+Ray Optics Simulation</h3>
+<b>A free, open-source web app for creating and simulating 2D geometric optical scenes.</b>
+</div>
+<br>
+ Our goal is to make it easy for students to build physical intuition by "playing around", for teachers to do dynamical demonstrations, and at the same time also include tools for more advanced usage.
 
 This software is licensed under [the Apache License, Version 2.0](https://github.com/ricktu288/ray-optics/blob/master/LICENSE).
 
