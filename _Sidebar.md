@@ -1,4 +1,6 @@
-[About](About)
+# Ray Optics Simulation wiki
+
+[About](About this app)
 
 Documentation for developers
   - [Structure of a tool](The-structure-of-a-tool-(obj))
