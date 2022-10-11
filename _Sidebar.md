@@ -1,6 +1,6 @@
-# Ray Optics Simulation wiki
+### Ray Optics Simulation wiki
 
-[About](About this app)
+  - [About this app](About)
 
 Documentation for developers
   - [Structure of a tool](The-structure-of-a-tool-(obj))
