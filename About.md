@@ -22,3 +22,6 @@ For contribution guideline, see [CONTRIBUTING.md](https://github.com/ricktu288/r
 - Martin Poitras
 - GLmontanari
 - cyamahat
+
+- BoopSnoot (Russian translation)
+- mahjsa (Dutch translation)
