@@ -30,6 +30,5 @@ For contribution guideline, see [CONTRIBUTING.md](https://github.com/ricktu288/r
 **Contributors (examples)**
 - Stas Fainer
 - Kimmik
-- StasFainer
 
 
