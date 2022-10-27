@@ -26,6 +26,7 @@ For contribution guideline, see [CONTRIBUTING.md](https://github.com/ricktu288/r
 **Contributors (translations)**
 - BoopSnoot (Russian)
 - mahjsa (Dutch)
+- kqakqakqa (Simplified Chinese)
 
 **Contributors (examples)**
 - Stas Fainer
