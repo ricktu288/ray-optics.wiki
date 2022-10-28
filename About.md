@@ -24,7 +24,7 @@ For contribution guideline, see [CONTRIBUTING.md](https://github.com/ricktu288/r
 - cyamahat (code)
 - BoopSnoot (Russian translations)
 - mahjsa (Dutch translations)
-- kqakqakqa (Simplified Chinese conversion)
+- kqakqakqa (Simplified Chinese translations)
 - Stas Fainer (examples)
 - Kimmik (examples)
 
