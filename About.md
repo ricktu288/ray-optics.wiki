@@ -16,20 +16,16 @@ For contribution guideline, see [CONTRIBUTING.md](https://github.com/ricktu288/r
 - Wei-Fang Sun, developer of the web interface
 
 
-**Contributors (code or more)**
-- Paul Falstad
-- Scott Cheng
-- Martin Poitras
-- GLmontanari
-- cyamahat
-
-**Contributors (translations)**
-- BoopSnoot (Russian)
-- mahjsa (Dutch)
-- kqakqakqa (Simplified Chinese)
-
-**Contributors (examples)**
-- Stas Fainer
-- Kimmik
+**Contributors**
+- Paul Falstad (code, examples)
+- Scott Cheng (code)
+- Martin Poitras (code)
+- GLmontanari (code)
+- cyamahat (code)
+- BoopSnoot (Russian translations)
+- mahjsa (Dutch translations)
+- kqakqakqa (Simplified Chinese conversion)
+- Stas Fainer (examples)
+- Kimmik (examples)
 
 
