@@ -22,9 +22,9 @@ For contribution guideline, see [CONTRIBUTING.md](https://github.com/ricktu288/r
 - Martin Poitras (code)
 - GLmontanari (code)
 - cyamahat (code)
-- BoopSnoot (Russian translations)
-- mahjsa (Dutch translations)
-- kqakqakqa (Simplified Chinese translations)
+- kqakqakqa (code, zh-CN translations)
+- BoopSnoot (ru translations)
+- mahjsa (nl translations)
 - Stas Fainer (examples)
 - Kimmik (examples)
 
