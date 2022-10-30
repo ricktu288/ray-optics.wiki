@@ -25,6 +25,7 @@ For contribution guideline, see [CONTRIBUTING.md](https://github.com/ricktu288/r
 - kqakqakqa (code, zh-CN translations)
 - BoopSnoot (ru translations)
 - mahjsa (nl translations)
+- Cutivel Dimitri (fr translations)
 - Stas Fainer (examples)
 - Kimmik (examples)
 
