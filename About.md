@@ -23,9 +23,9 @@ For contribution guideline, see [CONTRIBUTING.md](https://github.com/ricktu288/r
 - GLmontanari (code)
 - cyamahat (code)
 - kqakqakqa (code, zh-CN translations)
+- Cutivel Dimitri (fr translations)
 - BoopSnoot (ru translations)
 - mahjsa (nl translations)
-- Cutivel Dimitri (fr translations)
 - Stas Fainer (examples)
 - Kimmik (examples)
 
