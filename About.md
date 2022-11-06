@@ -28,5 +28,6 @@ For contribution guideline, see [CONTRIBUTING.md](https://github.com/ricktu288/r
 - mahjsa (nl translations)
 - Stas Fainer (examples)
 - Kimmik (examples)
+- Vincent Fan (examples)
 
 
