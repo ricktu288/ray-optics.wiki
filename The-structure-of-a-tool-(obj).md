@@ -172,14 +172,14 @@ A number. The smaller the number is, the earlier `draw` is called.
 **Arguments**
 
   1. `obj` ([tool instance](The-structure-of-a-tool-(obj))): The object.
-  2. `canvas` (HTML element): The canvas to be drawn on. However, the `ctx` from the global scope is used instead for the zooming feature to work properly.
+  2. `ctx` (CanvasRenderingContext2D): The canvas ctx to be drawn on.
   3. `aboveLight` (boolean): Indicating whether the rays has been rendered on the canvas.
 
 **Description**
 
-Called once before the simulator renders the light with `aboveLight == false` and once after with `aboveLight == true`. Draw the object on the canvas. The `ctx` in the global scope should be used. `getMouseStyle(obj, regular_color)` is used to get highlighted color automatically, and `obj == mouseObj` is used to test whether the hidden control points should be drawn.
+Called once before the simulator renders the light with `aboveLight == false` and once after with `aboveLight == true`. Draw the object on the canvas. `getMouseStyle(obj, regular_color)` is used to get highlighted color automatically, and `obj == mouseObj` is used to test whether the hidden control points should be drawn.
 
-When the scene is being exported to SVG, `ctx` is temporarily replaced by that provided by `canvas2svg.js`, which does not support certain commands and some behaviors are different from the real `ctx`. `ctx.constructor == C2S` is used to detect and do some workaround if needed.
+When the scene is being exported to SVG, `ctx` is that provided by `canvas2svg.js`, which does not support certain commands and some behaviors are different from the real `ctx`. `ctx.constructor == C2S` is used to detect and do some workaround if needed.
 
 
 # Interactions with the simulator
